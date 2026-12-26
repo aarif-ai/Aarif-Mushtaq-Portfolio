@@ -36,10 +36,10 @@ These need `pip install -r requirements-dev.txt`. Run `python build.py` again af
 
 | Script | Run it when | What it does |
 |---|---|---|
-| `scripts/make_public_resume.py` | the resume PDF changes | Makes a copy of the resume without my phone number, then checks that the number is gone |
-| `scripts/make_icons.py` | the photo changes | Makes the header photo and favicons |
+| `scripts/make_resume_pdf.py` | `content/resume.yaml` changes | Prints the one-page resume PDF, without my phone number. Needs Chrome, Edge or Chromium |
+| `scripts/make_icons.py` | the photo changes | Makes the portraits, header photo and favicons |
 | `scripts/make_og.py` | my name, photo or headline changes | Makes the image shown when the site is shared. Needs Chrome, Edge or Chromium |
 
-The first two read original files that are kept out of Git, so they only run on my laptop.
+`make_icons.py` reads original photos that are kept out of Git, so it only runs on my laptop.
 
 The rules for editing the site are in [CLAUDE.md](CLAUDE.md), and the original build plan is in [BUILD_STEPS.md](BUILD_STEPS.md).

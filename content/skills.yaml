@@ -1,20 +1,38 @@
-# Word-for-word from Resume v1. No bars, percentages or ratings.
-# `label` is the heading shown on the site.
+# The same skills and levels as the resume. No bars, percentages or ratings.
+# `used` says where each group was used; only true, checkable places.
+column_skill: "Skill"
+column_used: "Where I've used it"
 proficient:
   label: "Proficient"
   definition: "I can write it without AI help and explain it in an interview."
   groups:
-    - ["Python", "C", "SQL"]
-    - ["SQLite", "MySQL"]
-    - ["NumPy", "Pandas", "Matplotlib"]
-    - ["Git", "GitHub"]
-    - ["Object-Oriented Programming"]
+    - skills: ["Python"]
+      used: "Research pipeline, CampusHub, Hostel Management System, this website"
+    - skills: ["SQL", "SQLite", "MySQL"]
+      used: "Hostel Management System (SQLite) and my Database Systems course (MySQL)"
+    - skills: ["NumPy", "Pandas", "Matplotlib"]
+      used: "Exploratory analysis of a 1,000-record student dataset, for coursework"
+    - skills: ["C"]
+      used: "Programming course, Semester 1"
+    - skills: ["Object-Oriented Programming"]
+      used: "OOP using Python course, Semester 3"
+    - skills: ["Git", "GitHub"]
+      used: "Every project on this page"
 familiar:
   label: "Familiar"
-  definition: "Used in projects, still need references."
+  definition: "I've used it, and I still look things up."
   groups:
-    - ["C++", "JavaScript", "HTML/CSS", "Bootstrap"]
-    - ["Flask", "Jinja2", "SQLAlchemy", "Alembic", "PostgreSQL"]
-    - ["pytest", "GitHub Actions (CI)"]
-    - ["Jupyter", "Exploratory Data Analysis"]
-    - ["vLLM", "LLM inference and evaluation", "prompt design", "RAG"]
+    - skills: ["vLLM", "LLM inference and evaluation", "prompt design"]
+      used: "Research on teams of language models"
+    - skills: ["RAG"]
+      used: "Review paper"
+    - skills: ["Flask", "Jinja2", "SQLAlchemy", "Alembic", "PostgreSQL"]
+      used: "CampusHub; Flask and Jinja2 in the Hostel system too"
+    - skills: ["pytest", "GitHub Actions (CI)"]
+      used: "CampusHub; pytest in the research pipeline too"
+    - skills: ["JavaScript", "HTML/CSS", "Bootstrap"]
+      used: "CampusHub, Hostel Management System"
+    - skills: ["Jupyter", "Exploratory Data Analysis"]
+      used: "Statistics and data coursework"
+    - skills: ["C++"]
+      used: "Basics learned; not used in these projects"

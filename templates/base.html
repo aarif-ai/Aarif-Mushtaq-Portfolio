@@ -32,7 +32,7 @@
   <meta name="twitter:description" content="{{ page_description }}">
   <meta name="twitter:image" content="{{ image_url }}">
   <meta name="twitter:image:alt" content="{{ site.seo.image_alt }}">
-  <link rel="preload" href="/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/MonaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -45,11 +45,8 @@
   <script src="/js/menu.js" defer></script>
   {% block scripts %}{% endblock %}
 </head>
-<body id="top">
+<body id="top"{% if is_home %} class="home"{% endif %}>
   <a class="skip-link" href="#main">{{ site.ui.skip_link }}</a>
-  {# Reading progress bar: pure CSS (scroll timeline), decoration only. #}
-  <div class="reading-progress" aria-hidden="true"></div>
-
   {% include "partials/header.html" %}
 
   <main id="main" tabindex="-1">
@@ -57,7 +54,7 @@
   </main>
 
   {#
-    Footer on every page. All text from site.yaml: the hero eyebrow is
+    Footer on every page. All text from site.yaml: the hero tagline is
     reused as the tagline; section links are the header nav (on other
     pages they point to /#id); contact links reuse site.links/link_labels.
   #}
@@ -65,7 +62,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <p class="footer-name">{{ site.person.name }}</p>
-        <p class="footer-tagline">{{ site.hero.eyebrow }}</p>
+        <p class="footer-tagline">{{ site.hero.tagline }}</p>
       </div>
 
       <ul class="footer-links footer-sections">

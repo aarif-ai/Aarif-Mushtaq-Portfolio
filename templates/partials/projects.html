@@ -1,37 +1,69 @@
 {#
-  Projects section: one card per item in content/projects.yaml.
-  The title links to the case-study page once that page is built
-  (`has_page`, set by build.py). The link covers the whole card
-  (see .card-link in site.css); the card's own links sit above it.
-  Never shown here: slug, status_kind, and the case-study fields.
+  Projects from content/projects.yaml: CampusHub large with its tour,
+  the Hostel system beside its screenshot, then the smaller ones.
 #}
-{% from "partials/macros.html" import section_title with context %}
+{% from "partials/macros.html" import section_title, tags, window with context %}
+{% set project = projects["items"][0] %}
+{% set hostel = projects["items"][1] %}
 
-<section id="projects" class="section" aria-labelledby="projects-title">
+<section id="projects" class="section section-raised" aria-labelledby="projects-title">
   <div class="container">
     {{ section_title("projects") }}
 
-    <div class="project-grid">
-      {% for project in projects["items"] %}
-      <article class="card card-glow project-card" aria-labelledby="project-{{ project.slug }}">
-        <p class="status-pill status-{{ project.status_kind }}">{{ project.status }}</p>
-        <h3 id="project-{{ project.slug }}" class="card-title" data-vt="{{ project.slug }}">
-          {% if project.has_page %}
-          <a class="card-link" href="{{ project.page }}">{{ project.title }}</a>
-          {% else %}
-          {{ project.title }}
-          {% endif %}
-        </h3>
-        <p class="card-meta">{{ project.subtitle }}</p>
-        <p class="project-summary">{{ project.card }}</p>
+    <article class="feature" aria-labelledby="project-{{ project.slug }}">
+      <div class="feature-head">
+        <div>
+          <h3 id="project-{{ project.slug }}" class="project-name" data-vt="{{ project.slug }}"><a href="{{ project.page }}">{{ project.title }}</a></h3>
+          <p class="status">{{ project.status }}</p>
+        </div>
+        <div>
+          <p class="lead">{{ project.card }}</p>
+          {{ tags(project.stack) }}
+          <ul class="card-links">
+            <li><a href="{{ project.page }}">{{ site.ui.read_case }}</a></li>
+            {% for link in project.links if link.href %}
+            <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
 
-        <ul class="tags">
-          {% for tech in project.stack %}
-          <li>{{ tech }}</li>
+      <h4 class="tour-title">{{ project.tour_title }}</h4>
+      {% include "partials/tour.html" %}
+      <p class="small-note">{{ site.ui.demo_data }}</p>
+
+      <dl class="highlights">
+        {% for item in project.highlights %}
+        <div><dt>{{ item.value }}</dt><dd>{{ item.text }}</dd></div>
+        {% endfor %}
+      </dl>
+    </article>
+
+    <article class="second" aria-labelledby="project-{{ hostel.slug }}">
+      <a class="second-shot" href="{{ hostel.page }}" tabindex="-1" aria-hidden="true">{{ window(hostel.cover) }}</a>
+      <div>
+        <h3 id="project-{{ hostel.slug }}" class="project-name" data-vt="{{ hostel.slug }}"><a href="{{ hostel.page }}">{{ hostel.title }}</a></h3>
+        <p class="status">{{ hostel.status }}</p>
+        <p>{{ hostel.card }}</p>
+        <p>{{ hostel.role }}</p>
+        {{ tags(hostel.stack) }}
+        <ul class="card-links">
+          <li><a href="{{ hostel.page }}">{{ site.ui.read_case }}</a></li>
+          {% for link in hostel.links if link.href %}
+          <li><a href="{{ link.href }}">{{ link.label }}</a></li>
           {% endfor %}
         </ul>
+      </div>
+    </article>
 
-        {% set links = project.links %}
+    <div class="more-projects">
+      {% for item in projects.more %}
+      <article>
+        <h3>{{ item.title }}</h3>
+        <p class="status">{{ item.status }}</p>
+        <p>{{ item.text }}</p>
+        <p class="muted">{{ item.stack_label }} {{ item.stack | join(", ") }}.</p>
+        {% set links = item.links %}
         {% include "partials/links.html" %}
       </article>
       {% endfor %}

@@ -1,4 +1,5 @@
-# Research section. NEVER add results for agent-diversity until they exist in Master_Profile.md.
+# Research section. The agent-diversity experiments are finished, but the results
+# are UNPUBLISHED: add them only after Aarif (and his supervisor) approve the text.
 
 # Small headings shown above each field in a card.
 labels:
@@ -14,29 +15,29 @@ labels:
 items:
   - slug: "agent-diversity"
     title: "Same Model or Mixed Models? Error Correlation in Open-Weight LLM Agent Teams"
-    meta: "Faculty-supervised B.Tech research · 2026 – present"
-    status: "Ongoing — pipeline built, no results yet"
+    meta: "Faculty-supervised B.Tech research, Oct 2026 – present"
+    status: "Experiments finished, paper in writing"
     status_kind: "ongoing"
     tags: ["Python", "vLLM", "pytest", "LLM evaluation"]
-    question: "When three LLM agents vote on an answer, majority voting only helps if they get different questions wrong. I'm testing whether teams of different open-weight models make fewer shared mistakes than teams of three copies of one model."
+    question: "When three LLM agents vote on an answer, majority voting only helps if they get different questions wrong. I tested whether teams of different open-weight models make fewer shared mistakes than teams of three copies of one model."
     setup:
-      - "6 open-weight 7–9B instruction models: Qwen2.5-7B, Qwen3-8B, Llama-3.1-8B, Gemma-2-9B, Mistral-7B-v0.3, OLMo-2-7B, with pinned revisions."
+      - "6 open-weight 7–9B instruction models: Qwen2.5-7B, Qwen3-8B, Llama-3.1-8B, Gemma-2-9B, Granite-3.1-8B, OLMo-2-7B, with pinned revisions."
       - "56 three-agent teams: every combination with repeats (6 same-model, 30 two-of-one, 20 all-different)."
       - "4 reasoning benchmarks: GSM8K, ARC-Challenge, MMLU-Pro, StrategyQA, with 500 frozen question IDs each, a calibration/evaluation split and SHA-256 data manifests."
-    built: "Batched offline inference with vLLM on one NVIDIA A30 (24 GB); versioned prompts; an answer parser and scorer tested with pytest; tooling to hand-check the parser; smoke tests of all 6 models and 4 quantized checkpoints; decision, run and literature logs."
-    next: "Validating the answer parser by hand before the full benchmark runs. This page will be updated when there are results."
+    built: "Batched offline inference with vLLM on one NVIDIA A30 (24 GB); versioned prompts; an answer parser and scorer tested with pytest; tooling to hand-check the parser; team analysis, with the analysis plan fixed before the main runs; decision, run and literature logs."
+    next: "The experiments are finished and I'm writing the paper. The results will go here once it's ready."
     diagram:
       file: "/diagrams/agent-diversity-pipeline.svg"
-      alt: "Pipeline: frozen question IDs, versioned prompts, vLLM batched inference across 6 models, answer parser, scorer, and a final team-analysis stage that has not been run yet."
-      boxes: ["Frozen question IDs", "Versioned prompts", "vLLM batched inference (6 models)", "Answer parser", "Scorer", "Team analysis — not run yet (dashed)"]
+      alt: "Pipeline: frozen question IDs, versioned prompts, vLLM batched inference across 6 models, answer parser, scorer, and team analysis."
+      boxes: ["Frozen question IDs", "Versioned prompts", "vLLM batched inference (6 models)", "Answer parser", "Scorer", "Team analysis"]
     links:
-      - label: "Code available on request (private repository)"
+      - label: "The code stays private until the paper is ready."
         href: ""
 
   - slug: "rag-review"
     title: "A Concentrated Review on Retrieval-Augmented Generation: Towards Reliable Question Answering over Real-World Educational Documents"
-    meta: "Course research paper · Professional Practice & Digital Skills Lab · 2026 · Defended in a viva"
-    status: "Complete — follow-up study proposed"
+    meta: "Course research paper, 2026. Defended in a viva."
+    status: "Finished"
     status_kind: "complete"
     tags: ["RAG", "Literature review", "LLMs"]
     question: "How ready is RAG for answering questions over real educational documents? Syllabi, handouts and regulations are PDFs with tables and layout, and they change every year. Most RAG research was tested on clean Wikipedia text."
@@ -47,12 +48,57 @@ items:
       - "Those studies use separate datasets, simple chunking and different success measures, so they can't be compared."
       - "The core papers report no shared benchmark for educational documents."
     contribution: "Six challenges mapped onto the stages of a RAG pipeline (parsing, chunking, retrieval, generation, refusing when the answer isn't there, cost and privacy) and a proposed six-step study to address them."
-    figure:
-      file: "/img/rag-challenges.webp"
-      alt: "RAG pipeline from source documents to answer, with six challenges marked at the parsing, chunking, retrieval, generation and answer stages."
-      todo: "Aarif to export Fig. 6 from the paper as an image."
+    # Fig. 6 of the paper: which challenge (C1–C6) enters at which stage.
+    pipeline_title: "Where RAG breaks on real documents"
+    pipeline:
+      - stage: "Source documents"
+        problems: ["Old and new versions, and sources that disagree", "Private documents"]
+      - stage: "Parsing"
+        problems: ["Layout and reading order lost when the PDF is read", "Table rows lose their headings"]
+      - stage: "Chunking"
+        problems: ["Fixed-length cuts break the meaning"]
+      - stage: "Retrieval"
+        problems: ["The right chunk is ranked too low, or the wrong one comes back"]
+      - stage: "Generation"
+        problems: ["The model is misled by noise", "The cost of the model"]
+      - stage: "Answer"
+        problems: ["A confident answer when the documents hold none"]
     next: "A planned study on public University of Kashmir syllabi and statutes: 3 chunking strategies (fixed-length, structure-based, table-aware) × 3 retrievers (dense, BM25, hybrid) = 9 configurations. Nothing built yet; no results."
     limits: "Narrative review, not systematic; only three papers were read in full."
     links:
       - label: "Read the paper (PDF)"
         href: "/docs/rag-concentrated-review.pdf"
+
+# The six models and every three-agent team that can be made from them.
+# build.py works out the teams; it stops if there aren't exactly `expected`.
+teams:
+  expected: 56
+  models: ["Qwen2.5-7B", "Qwen3-8B", "Llama-3.1-8B", "Gemma-2-9B", "Granite-3.1-8B", "OLMo-2-7B"]
+  title: "All 56 teams"
+  intro: "Six open models, three seats per team, repeats allowed. Pick a model to see the teams it plays in."
+  alt: "Grid of all 56 three-agent teams. Each team is a triangle of three dots, one colour per model."
+  kinds:
+    all: "All"
+    same: "One model, three copies"
+    pair: "Two copies and one other"
+    mixed: "Three different models"
+  kind_label: "Team type"
+  model_label: "Models in the team"
+  count: "{n} of 56 teams"
+
+# Interactive explainer. A made-up example: 3 agents, 48 questions, 12 mistakes each.
+vote:
+  title: "Why shared mistakes matter"
+  intro: "Three agents answer the same 48 questions, then vote. Each agent gets 12 wrong. Drag the slider to make them miss the same questions."
+  slider: "Mistakes all three share"
+  agents: ["Agent 1", "Agent 2", "Agent 3"]
+  team: "Team vote"
+  start: 4                 # shared mistakes when the page loads
+  one: "One agent alone gets 36 of 48 right."
+  result: "The team gets {right} of 48 right."
+  zero: "No shared mistakes: the vote fixes every one."
+  some: "The vote fixes a mistake only when the other two get that question right."
+  full: "Every mistake is shared: voting changes nothing."
+  legend_right: "right"
+  legend_wrong: "wrong"
+  note: "A made-up example to explain the idea. These are not results from my study."

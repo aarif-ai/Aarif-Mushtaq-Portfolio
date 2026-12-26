@@ -1,22 +1,25 @@
-{#
-  Journey timeline from site.yaml `timeline`, oldest first.
-  An item with `upcoming: true` is drawn differently: hollow dot and a
-  dashed line (not colour alone), and its text already starts with "Next:".
-#}
+{# Journey from content/journey.yaml: past (a timeline), now, next. #}
 {% from "partials/macros.html" import section_title with context %}
 
-<section id="journey" class="section" aria-labelledby="journey-title">
+<section id="journey" class="section section-raised" aria-labelledby="journey-title">
   <div class="container">
     {{ section_title("journey") }}
-
-    <ol class="timeline">
-      {% for item in site.timeline %}
-      {% set upcoming = item.upcoming is defined and item.upcoming %}
-      <li class="timeline-item{{ ' timeline-upcoming' if upcoming }} reveal">
-        <p class="timeline-when">{{ item.when }}</p>
-        <p class="timeline-what">{{ item.what }}</p>
-      </li>
-      {% endfor %}
-    </ol>
+    <div class="journey">
+      <ol class="timeline">
+        {% for item in journey.past %}
+        <li><p class="timeline-when">{{ item.when }}</p><p class="timeline-what">{{ item.what }}</p></li>
+        {% endfor %}
+      </ol>
+      <div class="ahead">
+        <div class="ahead-now">
+          <h3>{{ journey.now_label }}</h3>
+          <ul class="plain-list">{% for line in journey.now %}<li>{{ line }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h3>{{ journey.next_label }}</h3>
+          <ul class="plain-list">{% for line in journey.next %}<li>{{ line }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+    </div>
   </div>
 </section>

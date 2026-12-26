@@ -1,5 +1,5 @@
 # Site-wide content. Every claim must match Master_Profile.md and Resume v1.
-last_updated: "22 Nov 2026"
+last_updated: "27 Dec 2026"
 
 # The live address. One value, used for canonical links, Open Graph,
 # robots.txt and sitemap.xml. Must start with https://.
@@ -8,9 +8,9 @@ url: "https://aarif-mushtaq.netlify.app"
 # Search results and link previews. Each description: 140–160 characters,
 # built only from wording used elsewhere in the content files.
 seo:
-  image: "/img/og.png"            # 1200×630, made by scripts/make_og.py
-  image_alt: "Aarif Mushtaq — AI & Data Science · LLM research · Python engineering"
-  home: "Faculty-supervised research on open-weight LLM agent teams and tested, database-backed Python web apps. Looking for AI/ML and software engineering internships."
+  image: "/img/og.jpg"            # 1200×630, made by scripts/make_og.py
+  image_alt: "Aarif Mushtaq. AI and Data Science, University of Kashmir."
+  home: "AI and Data Science student at the University of Kashmir. Research on teams of language models, and tested Python web apps. Looking for AI/ML internships."
   resume: "Resume of Aarif Mushtaq, B.Tech student in Artificial Intelligence & Data Science doing faculty-supervised research on open-weight LLM agent teams."
   not_found: "This page doesn't exist. Aarif Mushtaq does faculty-supervised research on open-weight LLM agent teams and builds tested web applications in Python."
 
@@ -27,8 +27,13 @@ person:
   years: &years "2025–2029"           # &years: reused in about.facts
   location: &location "Kashmir, India"  # &location: reused in about.facts
   email: "aarifmushtaq542@gmail.com"
-  photo: "/img/aarif.webp"          # 440x440 square, ~37 KB
-  photo_alt: "Aarif Mushtaq"
+  # All made by scripts/make_icons.py from the originals.
+  photo: "/img/aarif-cutout.webp"          # transparent background
+  photo_small: "/img/aarif-cutout-640.webp"
+  photo_alt: "Aarif Mushtaq in a maroon hoodie with headphones around his neck, arms folded, looking to the side"
+  portrait:
+    file: "/img/aarif-about.webp"
+    alt: "Aarif Mushtaq in a maroon sweater, leaning on a black car with green hills behind him"
   avatar: "/img/aarif-64.webp"      # header photo, made by scripts/make_icons.py
 
 # Interface labels.
@@ -47,6 +52,8 @@ ui:
   copy_email: "Copy email address"
   email_me: "Email me"
   copyright: "© 2026"
+  read_case: "Read the case study"
+  demo_data: "Screens show made-up demo data."
 
 # Header section links. A link appears only once its section exists on the page.
 nav:
@@ -56,21 +63,33 @@ nav:
     label: "Projects"
   - id: "skills"
     label: "Skills"
-  - id: "journey"
-    label: "Journey"
-  - id: "now"
-    label: "Now"
+  - id: "education"
+    label: "Education"
   - id: "leadership"
     label: "Leadership"
+  - id: "journey"
+    label: "Journey"
   - id: "about"
     label: "About"
   - id: "contact"
     label: "Contact"
 
+# The big heading of each home-page section.
+headings:
+  research: "Do mixed teams of AI models make better decisions?"
+  projects: "Things I've built"
+  skills: "What I can do, and where I've done it"
+  education: "What I'm studying"
+  leadership: "I started a language club"
+  journey: "How I got here, and what's next"
+  about: "Hi, I'm Aarif"
+
 hero:
-  eyebrow: "AI & Data Science · LLM research · Python engineering"
-  positioning: "I do faculty-supervised research on open-weight LLM agent teams and build tested, database-backed web applications in Python."
+  tagline: "AI and Data Science, University of Kashmir"
+  positioning: "I study how language models work in teams, and I build tested web apps in Python."
   availability: "Looking for AI/ML and software engineering internships."
+  strip_note: "Each triangle is one of the 56 AI teams in my research."
+  strip_link: "See how it works"
 
 links:
   resume: "/resume.html"
@@ -86,76 +105,33 @@ link_labels:
   linkedin: "LinkedIn"
   email: "Email"
 
-# Real, verified numbers only. Shown as count-up stats; the HTML always contains the final value.
-stats:
-  - value: 351
-    suffix: ""
-    label: "pytest tests in CampusHub"
-  - value: 56
-    suffix: ""
-    label: "LLM team configurations designed"
-  - value: 4
-    suffix: ""
-    label: "reasoning benchmarks"
-  - value: 100
-    suffix: "+"
-    label: "participants at each VERITAS event"
-
-# Journey timeline, oldest first. Only dated facts that are verified.
-timeline:
-  - when: "2025"
-    what: "Started B.Tech in AI & Data Science at the University of Kashmir, North Campus."
-  - when: "2026 · Semester 2"
-    what: "Built the Hostel Management System in Flask and SQLite."
-  - when: "2026 · Semester 3"
-    what: "Began faculty-supervised research on open-weight LLM agent teams."
-  - when: "Sep 2026"
-    what: "Founded the VERITAS Language Club; ran 2 events with 100+ participants each."
-  - when: "2026 · Semester 3"
-    what: "Wrote a review paper on retrieval-augmented generation and defended it in a viva."
-  - when: "2026"
-    what: "Built CampusHub: 351 tests, CI on every push, 11 database migrations."
-  - when: "Nov 2026"
-    what: "Resume v1 and this portfolio."
-  - when: "Jan – Mar 2027"
-    what: "Next: daily DSA in C++, RAG and AI agents, rebuilding my own code without AI."
-    upcoming: true
-
-# About: a short intro, a facts strip and three scannable blocks.
-# Items with `href` link to that section; *text* is shown in italics.
+# About: a short intro, a facts list and two blocks. *text* is shown in italics.
 about:
-  intro: "I'm Aarif. I'm working towards becoming an AI engineer with strong computer science fundamentals."
+  intro:
+    - "I'm a B.Tech student from Kashmir, working towards becoming an AI engineer with strong computer science fundamentals."
+    - "Most of my time goes into one research question about teams of language models, and into web apps that solve problems I see on campus."
   facts:
     - label: "Degree"
-      value: "B.Tech in AI & Data Science, University of Kashmir"
+      value: "B.Tech in Artificial Intelligence & Data Science"
     - label: "Batch"
       value: *years
-    - label: "Sem 1 SGPA"
-      value: "8.65/10"
     - label: "Based in"
       value: *location
   blocks:
-    - heading: "What I work on"
-      items:
-        - text: "Research on open-weight LLM agent teams."
-          href: "#research"
-        - text: "Tested, database-backed web apps in Python and Flask."
-          href: "#projects"
     - heading: "How I work"
       items:
-        - text: "Pin model versions and freeze question sets so runs can be repeated."
-        - text: "Keep a decision log and a run log for research."
-        - text: "Write tests and run CI on every push (CampusHub)."
+        - "I pin model versions and freeze question sets, so a run can be repeated."
+        - "I keep a decision log and a run log for my research."
+        - "I write tests and run them on every push (CampusHub)."
+        - "I use AI tools when I build, and I say so. My plan for this winter is to rebuild the core parts of my projects without them."
     - heading: "Outside code"
       items:
-        - text: "VERITAS Language Club: founder. Paused, resuming March 2027."
-          href: "#leadership"
-        - text: "Completed a novella, *From Innocence to Ashes*."
+        - "I wrote a novella, *From Innocence to Ashes*."
+        - "I founded the VERITAS Language Club."
 
-# Contact: the cards reuse link_labels (Email, LinkedIn, GitHub, Resume),
-# links.* and person.email/name; only these two link texts are new.
+# Contact: the links reuse link_labels, links.* and person.email.
 contact:
-  heading: "Open to AI/ML and software engineering internships."
-  note: "Email is the fastest way to reach me. Based in Kashmir, India (IST, UTC+5:30)."
-  resume_web: "Web"
-  resume_pdf: "PDF"
+  heading: "Hiring an AI/ML or software engineering intern? Write to me."
+  note: "Email is the fastest way to reach me. I'm in Kashmir, India (IST, UTC+5:30)."
+  resume_web: "Resume"
+  resume_pdf: "Resume PDF"

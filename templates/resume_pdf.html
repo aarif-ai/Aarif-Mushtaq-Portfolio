@@ -1,0 +1,64 @@
+{#
+  The resume as a one-page A4 document. DEV-ONLY: scripts/make_resume_pdf.py
+  prints it to static/docs/Aarif_Mushtaq_Resume.pdf with headless Chrome.
+  build.py never renders it. One column, real text and standard section
+  names, so applicant tracking systems (ATS) can read it.
+  Carlito and Calibri have the same letter widths, so either gives one page.
+#}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ resume.name }} - Resume</title>
+<style>
+  @page { size: A4; margin: 11mm 14mm; }
+  body { margin: 0; color: #000; font: 10.4pt/1.22 Carlito, Calibri, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  h1 { margin: 0; font-size: 21pt; line-height: 1.1; text-align: center; }
+  .contact { margin: 2pt 0 0; text-align: center; }
+  h2 { margin: 7pt 0 3pt; border-bottom: 0.7pt solid #000; font-size: 11.5pt; text-transform: uppercase; letter-spacing: 0.03em; }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; margin-top: 2.5pt; }
+  .row span:last-child { white-space: nowrap; }
+  .meta { font-style: italic; }
+  ul { margin: 0; padding-left: 12pt; }
+</style>
+</head>
+<body>
+<h1>{{ resume.name }}</h1>
+<p class="contact">{{ resume.contact.location }} · <a href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a> · <a href="{{ resume.contact.linkedin }}">LinkedIn</a> · <a href="{{ resume.contact.github }}">github.com/aarif-ai</a> · <a href="{{ site.url }}">{{ site.url | replace("https://", "") }}</a></p>
+
+<h2>Summary</h2>
+<p>{{ resume.summary }}</p>
+
+<h2>Education</h2>
+{% for item in resume.education %}
+<div class="row"><span><strong>{{ item.school }}</strong>, {{ item.detail }}</span><span>{{ item.when or item.lines[0] }}</span></div>
+{% if item.when %}{% for line in item.lines %}<p>{{ line }}</p>{% endfor %}{% endif %}
+{% endfor %}
+
+<h2>Research Experience</h2>
+{% for item in resume.research %}
+<div class="row"><strong>{{ item.title }}</strong><span>{{ item.when }}</span></div>
+<p class="meta">{{ item.meta }}</p>
+{% if item.bullets %}<ul>{% for line in item.bullets %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+{% endfor %}
+
+<h2>Projects</h2>
+{% for item in resume.projects %}
+<div class="row"><strong>{{ item.title }}</strong><span>{% if item.link %}<a href="{{ item.link }}">GitHub</a>{% endif %}</span></div>
+<p class="meta">{{ item.stack }}</p>
+<ul>{% for line in item.bullets %}<li>{{ line }}</li>{% endfor %}</ul>
+{% endfor %}
+
+<h2>Technical Skills</h2>
+<p><strong>Proficient:</strong> {{ resume.skills.proficient }}</p>
+<p><strong>Familiar:</strong> {{ resume.skills.familiar }}</p>
+
+<h2>Leadership</h2>
+{% for item in resume.leadership %}
+<div class="row"><span><strong>{{ item.title }}</strong>, {{ item.meta }}</span><span>{{ item.when }}</span></div>
+<ul>{% for line in item.bullets %}<li>{{ line }}</li>{% endfor %}</ul>
+{% endfor %}
+</body>
+</html>

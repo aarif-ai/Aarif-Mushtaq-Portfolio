@@ -1,12 +1,25 @@
 {#
-  section_title(id): the <h2> of a home-page section.
-  - The heading text is that section's nav label from site.yaml.
-  - A small numbered eyebrow ("01", "02", …) comes from the section's
-    position in site.nav. It is decoration (aria-hidden), so screen readers
-    hear only "Research", not "zero one Research".
+  Small building blocks shared by the sections.
   Use: {% from "partials/macros.html" import section_title with context %}
 #}
+
+{# The <h2> of a home-page section; its text is site.headings.<id>. #}
 {% macro section_title(id) -%}
-{%- set ids = site.nav | map(attribute="id") | list -%}
-<h2 id="{{ id }}-title" class="section-title"><span class="section-num" aria-hidden="true">{{ "%02d" | format(ids.index(id) + 1) }}</span>{{ (site.nav | selectattr("id", "equalto", id) | first).label }}</h2>
+<h2 id="{{ id }}-title" class="section-title">{{ site.headings[id] }}</h2>
+{%- endmacro %}
+
+{# One team as a triangle: three dots (one per agent) joined by lines.
+   x, y is the top-left corner of a 24×22 box inside the SVG. The class of
+   each dot (m0–m5) gives the model's colour in site.css. #}
+{% macro team(item, x, y) -%}
+<g class="team" data-kind="{{ item.kind }}" data-models="{{ item.models | join(' ') }}" transform="translate({{ x }} {{ y }})"><title>{{ item.names }}</title><path d="M12 4 5 17h14z"/><circle class="m{{ item.models[0] }}" cx="12" cy="4" r="3.2"/><circle class="m{{ item.models[1] }}" cx="5" cy="17" r="3.2"/><circle class="m{{ item.models[2] }}" cx="19" cy="17" r="3.2"/></g>
+{%- endmacro %}
+
+{# A screenshot in a plain window frame. `shot` needs file, alt, width, height. #}
+{% macro window(shot, eager=false) -%}
+<div class="window"><img src="{{ shot.file }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}"{% if not eager %} loading="lazy"{% endif %} decoding="async"></div>
+{%- endmacro %}
+
+{% macro tags(items) -%}
+<ul class="tags">{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
 {%- endmacro %}

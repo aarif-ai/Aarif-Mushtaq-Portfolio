@@ -1,12 +1,18 @@
-"""Make the small images of Aarif's photo: header avatar and favicons.
+"""Make every image of Aarif used on the site: portraits, avatar and favicons.
 
 Usage (from the project folder, with the venv active):
     pip install -r requirements-dev.txt          # once: installs Pillow
     python scripts/make_icons.py
     python scripts/make_icons.py --preview zoom.png   # optional: 32px favicon, 8× zoom
 
-Input : static/img/originals/aarif-original.jpg   (git-ignored)
+Input : static/img/originals/ (git-ignored): aarif-original.jpg (maroon hoodie),
+        aarif-hoodie-cutout.png (the same photo with the background removed;
+        the face is the original, untouched) and aarif-fortuner-edited.png
+        (maroon sweater; only the hills behind were recoloured)
 Output:
+    static/img/aarif-cutout.webp       home page opening photo, transparent background
+    static/img/aarif-cutout-640.webp   the same photo for phones
+    static/img/aarif-about.webp      About photo
     static/img/aarif-64.webp      header avatar, 64×64 (shown at 32px, sharp on 2× screens)
     static/favicon-32.png         browser tab icon, round, transparent corners
     static/favicon-16.png         small tab icon, round, transparent corners
@@ -21,25 +27,58 @@ picture is too small to recognise, so the icons use a tight crop of the face.
 from __future__ import annotations
 
 import argparse
+import io
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageCms, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "static" / "img" / "originals" / "aarif-original.jpg"
+ORIGINALS = ROOT / "static" / "img" / "originals"
+SOURCE = ORIGINALS / "aarif-original.jpg"
+CUTOUT_SOURCE = ORIGINALS / "aarif-hoodie-cutout.png"
+ABOUT_SOURCE = ORIGINALS / "aarif-fortuner-edited.png"
 
 # Square crop around the face, in pixels of the original photo (1932×2576).
-FACE_CENTER = (880, 735)
-FACE_SIZE = 880
+FACE_CENTER = (900, 690)
+FACE_SIZE = 760
+
+# About portrait: left, top, right, bottom in pixels of the edited photo.
+ABOUT_BOX = (501, 687, 1502, 2023)
+
+# The cut-out ends just above the waist.
+CUTOUT_BOX = (290, 330, 1440, 1960)
 
 # Supersampling for the round mask: draw the circle 4× larger, then shrink,
 # so its edge is smooth (anti-aliased) instead of jagged.
 MASK_SCALE = 4
 
 
+def open_photo(path: Path) -> Image.Image:
+    """Open a phone photo upright and in sRGB, the colour space browsers assume.
+
+    Phones often save in a wider colour space and describe it in an embedded
+    profile. The web images drop that profile (and all location data), so the
+    colours are converted first; otherwise they would look dull.
+    """
+    photo = ImageOps.exif_transpose(Image.open(path))
+    profile = photo.info.get("icc_profile")
+    photo = photo.convert("RGB")
+    if profile:
+        photo = ImageCms.profileToProfile(
+            photo, ImageCms.ImageCmsProfile(io.BytesIO(profile)), ImageCms.createProfile("sRGB"))
+    photo.info.clear()
+    return photo
+
+
+def portrait(photo: Image.Image, width: int) -> Image.Image:
+    """Shrink a photo to `width`, keeping its shape."""
+    return photo.resize((width, round(photo.height * width / photo.width)),
+                        Image.Resampling.LANCZOS)
+
+
 def face_crop() -> Image.Image:
-    """Open the original (respecting its camera rotation) and crop the face square."""
-    photo = ImageOps.exif_transpose(Image.open(SOURCE)).convert("RGB")
+    """Crop the face square out of the hoodie photo."""
+    photo = open_photo(SOURCE)
     x, y = FACE_CENTER
     half = FACE_SIZE // 2
     return photo.crop((x - half, y - half, x + half, y + half))
@@ -74,6 +113,12 @@ def main() -> None:
 
     face = face_crop()
     print("Wrote:")
+    img = ROOT / "static" / "img"
+    cutout = Image.open(CUTOUT_SOURCE).crop(CUTOUT_BOX)
+    save(portrait(cutout, 1100), img / "aarif-cutout.webp", quality=84, method=6)
+    save(portrait(cutout, 640), img / "aarif-cutout-640.webp", quality=80, method=6)
+    about = Image.open(ABOUT_SOURCE).convert("RGB").crop(ABOUT_BOX)
+    save(portrait(about, 900), img / "aarif-about.webp", quality=78, method=6)
     save(resized(face, 64), ROOT / "static" / "img" / "aarif-64.webp", quality=82, method=6)
     favicon_32 = round_icon(face, 32)
     favicon_16 = round_icon(face, 16)

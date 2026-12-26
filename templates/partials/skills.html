@@ -1,28 +1,28 @@
 {#
-  Skills section, word-for-word from content/skills.yaml.
-  Each level shows its label and definition, then its groups as plain
-  tags. No bars, icons, percentages or ratings, ever.
+  Skills from content/skills.yaml: one table per level, each row saying
+  where the skills were used. No bars, icons, percentages or ratings.
 #}
 {% from "partials/macros.html" import section_title with context %}
 
 <section id="skills" class="section" aria-labelledby="skills-title">
   <div class="container">
     {{ section_title("skills") }}
-
-    <div class="skills-grid">
-      {% for level in [skills.proficient, skills.familiar] %}
-      <div class="card skill-level">
-        <h3 class="card-title">{{ level.label }}</h3>
-        <p class="skill-definition">{{ level.definition }}</p>
-        {% for group in level.groups %}
-        <ul class="tags skill-group">
-          {% for skill in group %}
-          <li>{{ skill }}</li>
-          {% endfor %}
-        </ul>
-        {% endfor %}
+    {% for level in [skills.proficient, skills.familiar] %}
+    <div class="skill-level">
+      <div>
+        <h3>{{ level.label }}</h3>
+        <p class="muted">{{ level.definition }}</p>
       </div>
-      {% endfor %}
+      <table class="skill-table">
+        <caption class="visually-hidden">{{ level.label }}</caption>
+        <thead class="visually-hidden"><tr><th scope="col">{{ skills.column_skill }}</th><th scope="col">{{ skills.column_used }}</th></tr></thead>
+        <tbody>
+          {% for group in level.groups %}
+          <tr><th scope="row">{{ group.skills | join(", ") }}</th><td>{{ group.used }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
+    {% endfor %}
   </div>
 </section>

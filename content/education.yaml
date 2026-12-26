@@ -1,0 +1,36 @@
+# Education section. Courses verified against the official syllabus (Sem 1–2)
+# and by Aarif (Sem 3). Add a semester's SGPA only once it is declared.
+degree: "B.Tech in Artificial Intelligence & Data Science"
+place: "University of Kashmir, North Campus"
+years: "2025–2029"
+semesters:
+  - name: "Semester 1"
+    result: "SGPA 8.65/10"
+    courses:
+      - "Programming and Problem Solving (C)"
+      - "Mathematics I: Calculus"
+      - "Physics: Electromagnetics & Semiconductor Physics"
+      - "Professional Communication"
+  - name: "Semester 2"
+    result: ""
+    courses:
+      - "Introduction to Artificial Intelligence"
+      - "Mathematics II: Linear Algebra, Probability, Differential Equations"
+      - "Basic Electrical & Electronics Engineering"
+      - "Design Thinking"
+  - name: "Semester 3"
+    result: ""
+    courses:
+      - "Object-Oriented Programming using Python"
+      - "Database Systems (MySQL)"
+      - "Statistical Foundations of Data Science"
+      - "Discrete Mathematics"
+      - "Digital System Design (VHDL)"
+school_label: "Before university"
+school:
+  - name: "Class XII, Science"
+    place: "Public School English Medium, Bijbehara (JKBOSE)"
+    result: "94.0%"
+  - name: "Class X"
+    place: "Public School English Medium, Bijbehara (JKBOSE)"
+    result: "CGPA 8.2/10"

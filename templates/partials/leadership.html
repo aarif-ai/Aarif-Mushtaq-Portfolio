@@ -1,35 +1,26 @@
-{#
-  Leadership from content/leadership.yaml.
-  - An event with an empty `when` shows no date.
-  - `photos` is not rendered yet: it is empty (TODO in the YAML). When
-    photos are added, their fields (file, alt, caption) get rendered here.
-#}
+{# VERITAS from content/leadership.yaml. The two events are set like posters. #}
 {% from "partials/macros.html" import section_title with context %}
 
 <section id="leadership" class="section" aria-labelledby="leadership-title">
   <div class="container">
     {{ section_title("leadership") }}
-
-    {% for item in leadership["items"] %}
-    <article class="card leadership-card">
-      <h3 class="card-title">{{ item.title }}</h3>
-      <p class="card-meta">{{ item.meta }}</p>
-      <p>{{ item.intro }}</p>
-
-      <ul class="event-list">
-        {% for event in item.events %}
-        <li>
-          <h4 class="event-name">{{ event.name }}</h4>
-          {% if event.when %}
-          <p class="event-when">{{ event.when }}</p>
-          {% endif %}
+    <div class="club">
+      <div>
+        <p class="lead">{{ leadership.intro }}</p>
+        <p><strong>{{ leadership.role }}</strong><br><span class="muted">{{ leadership.meta }}</span></p>
+        <h3>{{ leadership.work_label }}</h3>
+        <p>{{ leadership.work }}</p>
+        <p class="status">{{ leadership.status }}</p>
+      </div>
+      <div class="posters">
+        {% for event in leadership.events %}
+        <article class="poster poster-{{ loop.index }}">
+          <h3>{{ event.name }}</h3>
+          <p class="poster-kind">{{ event.kind }}{% if event.when %}<br>{{ event.when }}{% endif %}</p>
           <p>{{ event.text }}</p>
-        </li>
+        </article>
         {% endfor %}
-      </ul>
-
-      <p class="leadership-work">{{ item.work }}</p>
-    </article>
-    {% endfor %}
+      </div>
+    </div>
   </div>
 </section>

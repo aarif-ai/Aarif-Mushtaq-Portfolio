@@ -1,6 +1,7 @@
-# Web resume (resume.html). Word for word from Resume v1 (21 Nov 2026), except:
-# no phone number on the web (site rule). Update this file whenever the resume changes.
-version: "v1 · Nov 2026"
+# The resume: used by resume.html and by scripts/make_resume_pdf.py (the PDF).
+# No phone number here (site rule). v1.1 only corrects facts that changed after v1:
+# research status and start month, Granite in place of Mistral, CampusHub now public.
+version: "v1.1, December 2026"
 name: "Aarif Mushtaq"
 contact:
   location: "Kashmir, India"
@@ -29,11 +30,11 @@ education:
 research:
   - title: "Same Model or Mixed Models? Error Correlation in Open-Weight LLM Agent Teams"
     meta: "Faculty-supervised B.Tech research"
-    when: "2026 – Present"
+    when: "Oct 2026 – Present"
     bullets:
-      - "Designing a controlled study of whether mixed-model three-agent LLM teams make fewer correlated errors than same-model teams: 6 open-weight 7–9B large language models (Qwen, Llama, Gemma, Mistral, OLMo), 56 team configurations, 4 reasoning benchmarks (GSM8K, ARC-Challenge, MMLU-Pro, StrategyQA)."
+      - "Ran a controlled study of whether mixed-model three-agent LLM teams make fewer correlated errors than same-model teams: 6 open-weight 7–9B large language models (Qwen, Llama, Gemma, Granite, OLMo), 56 team configurations, 4 reasoning benchmarks (GSM8K, ARC-Challenge, MMLU-Pro, StrategyQA)."
       - "Built a reproducible evaluation pipeline in Python: vLLM offline batched inference on an NVIDIA A30 GPU with pinned model revisions, 500 frozen question IDs per benchmark (calibration/evaluation split) with SHA-256 data manifests, versioned prompts, and a pytest-tested answer parser and scorer."
-      - "Smoke-tested all 6 models and 4 quantized checkpoints; maintain decision, run and literature logs. Parser validation under way before full benchmark runs."
+      - "Fixed the analysis plan before the main runs and kept decision, run and literature logs. Experiments are finished; the paper is being written."
   - title: "A Concentrated Review on Retrieval-Augmented Generation: Towards Reliable Question Answering over Real-World Educational Documents"
     meta: "Course research paper, Professional Practice & Digital Skills Lab; defended in viva; follow-up proposal prepared"
     when: "2026"
@@ -42,11 +43,11 @@ research:
 projects:
   - title: "CampusHub — Campus Event Management Platform"
     stack: "Python, Flask, SQLAlchemy, PostgreSQL, pytest, GitHub Actions"
-    link: ""
+    link: "https://github.com/aarif-ai/CampusHub"
     bullets:
       - "Designed and built a Flask web application that manages the complete event lifecycle (draft, submission, department approval, publishing, attendance, certificates) for 4 user roles, with role-based access control, CSRF protection, password hashing and login throttling."
       - "Added QR-code attendance using signed tokens and a database UNIQUE constraint that blocks duplicate check-ins during simultaneous scans; generated PDF certificates (ReportLab) with QR-based public verification."
-      - "Structured the code into Flask routes, 25 service modules and SQLAlchemy models; tested it with 351 pytest tests in a GitHub Actions CI pipeline (Ruff + pytest) and managed schema changes with 11 Alembic migrations."
+      - "Structured the code into Flask routes, 25 service modules and SQLAlchemy models; tested it with 350+ pytest tests in a GitHub Actions CI pipeline (Ruff + pytest) and managed schema changes with 11 Alembic migrations."
   - title: "Hostel Management System"
     stack: "Python, Flask, SQLite, Bootstrap, JavaScript"
     link: "https://github.com/aarif-ai/Hostel-Management-System"

@@ -1,4 +1,4 @@
-"""Draw the social preview image (static/img/og.png, 1200×630).
+"""Draw the social preview image (static/img/og.jpg, 1200×630).
 
 Usage (from the project folder, with the venv active):
     pip install -r requirements-dev.txt          # once: installs Pillow
@@ -9,14 +9,13 @@ found, set CHROME to its full path, e.g.:
     set CHROME=C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe
 
 How it works:
-  1. Render templates/og.html with the site's YAML (name, eyebrow,
-     availability) into a temporary folder. The template is dev-only:
+  1. Render templates/og.html with the site's YAML (name and the
+     56 teams) into a temporary folder. The template is dev-only:
      build.py never publishes it.
   2. Take a 1200×630 screenshot of it with headless Chrome.
-  3. Save it as PNG with Pillow; if it is over 200 KB, reduce it to 256
-     colours (with dithering) to keep link previews fast.
+  3. Save it as a JPEG with Pillow.
 
-Rerun it whenever the name, eyebrow, availability or photo changes.
+Rerun it whenever the name, teams or photo changes.
 """
 
 from __future__ import annotations
@@ -34,9 +33,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import build  # noqa: E402  (reuse the site's YAML loading and Jinja settings)
 
-OUTPUT = ROOT / "static" / "img" / "og.png"
+OUTPUT = ROOT / "static" / "img" / "og.jpg"
 SIZE = (1200, 630)
-MAX_BYTES = 200 * 1024
 
 CHROME_CANDIDATES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -63,6 +61,7 @@ def find_chrome() -> str:
 def render_html(folder: Path) -> Path:
     """Write templates/og.html, filled in from the YAML, into `folder`."""
     content = build.load_content()
+    build.add_teams(content)
     html = build.make_environment().get_template("og.html").render(
         **content, root=ROOT.as_uri())
     path = folder / "og.html"
@@ -84,18 +83,11 @@ def screenshot(chrome: str, page: Path, folder: Path) -> Path:
     return shot
 
 
-def save_small_png(shot: Path) -> None:
-    """Save the screenshot as OUTPUT, 1200×630 and under MAX_BYTES if possible."""
-    image = Image.open(shot).convert("RGB")
-    if image.size != SIZE:
-        image = image.crop((0, 0, *SIZE))
-    image.save(OUTPUT, optimize=True)
-    if OUTPUT.stat().st_size > MAX_BYTES:
-        image.quantize(colors=256, dither=Image.Dither.FLOYDSTEINBERG).save(OUTPUT, optimize=True)
+def save_jpeg(shot: Path) -> None:
+    """Save the screenshot as OUTPUT: 1200×630 JPEG, which suits a photo."""
+    Image.open(shot).convert("RGB").crop((0, 0, *SIZE)).save(OUTPUT, quality=88, optimize=True)
     size_kb = OUTPUT.stat().st_size / 1024
     print(f"wrote {OUTPUT.relative_to(ROOT).as_posix()}  {SIZE[0]}×{SIZE[1]}  {size_kb:.0f} KB")
-    if OUTPUT.stat().st_size > MAX_BYTES:
-        sys.exit(f"make_og: still over {MAX_BYTES // 1024} KB")
 
 
 def main() -> None:
@@ -103,7 +95,7 @@ def main() -> None:
     chrome = find_chrome()
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        save_small_png(screenshot(chrome, render_html(folder), folder))
+        save_jpeg(screenshot(chrome, render_html(folder), folder))
 
 
 if __name__ == "__main__":

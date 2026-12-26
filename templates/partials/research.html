@@ -1,76 +1,139 @@
 {#
-  Research section: one card per item in content/research.yaml.
-  Shown by default: status, title, meta, tags, Question, Next and links.
-  Everything else (Setup, What's built, Method, Findings, Contribution,
-  Limits, diagram, figure) sits in a native <details>, so the card stays
-  short and the toggle works without JavaScript. No scroll boxes inside
-  cards: they trap scrolling on phones.
-  Never shown: slug, status_kind (only picks the pill colour), todo, and
-  diagram.boxes (notes for drawing the diagram).
+  Research, from content/research.yaml:
+  1. the question, then the vote explainer (js/vote.js moves the squares),
+  2. the grid of all 56 teams (js/teams.js filters it),
+  3. how the study is set up, with the full details in a <details>,
+  4. the RAG review paper with its pipeline.
+  Without JavaScript the explainer shows its starting state and the grid
+  shows every team; the controls stay hidden.
 #}
-{% from "partials/macros.html" import section_title with context %}
-{% set list_fields = ["setup", "findings"] %}
-{% set detail_fields = ["setup", "method", "built", "findings", "contribution", "limits"] %}
-
-{% macro field(item, name) %}
-<div class="field">
-  <h4 class="field-label">{{ research.labels[name] }}</h4>
-  {% if name in list_fields %}
-  <ul class="field-list">
-    {% for line in item[name] %}
-    <li>{{ line }}</li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p>{{ item[name] }}</p>
-  {% endif %}
-</div>
-{% endmacro %}
+{% from "partials/macros.html" import section_title, team, tags with context %}
+{% set study = research["items"][0] %}
+{% set paper = research["items"][1] %}
+{% set vote = research.vote %}
+{% set teams = research.teams %}
 
 <section id="research" class="section" aria-labelledby="research-title">
   <div class="container">
     {{ section_title("research") }}
+    <p class="lead">{{ study.question }}</p>
+    <p class="status">{{ study.status }}</p>
 
-    <div class="research-grid">
-      {% for item in research["items"] %}
-      <article class="card research-card" aria-labelledby="research-{{ item.slug }}">
-        <p class="status-pill status-{{ item.status_kind }}">{{ item.status }}</p>
-        <h3 id="research-{{ item.slug }}" class="card-title">{{ item.title }}</h3>
-        <p class="card-meta">{{ item.meta }}</p>
+    {# ---- 1. Vote explainer. 48 questions; each agent misses 12.
+       Question q sits at column (q * 19) % 48, which scatters the mistakes. #}
+    <div class="vote" id="vote" data-shared="{{ vote.start }}" data-result="{{ vote.result }}"
+         data-zero="{{ vote.zero }}" data-some="{{ vote.some }}" data-full="{{ vote.full }}">
+      <div class="vote-text">
+        <h3>{{ vote.title }}</h3>
+        <p>{{ vote.intro }}</p>
+        <div class="vote-control" hidden>
+          <label for="vote-slider">{{ vote.slider }}</label>
+          <output class="vote-shared" for="vote-slider">{{ vote.start }}</output>
+          <input id="vote-slider" type="range" min="0" max="12" step="1" value="{{ vote.start }}">
+        </div>
+      </div>
+      <div class="vote-board">
+        {% for agent in vote.agents %}
+        <div class="vote-row">
+          <span class="vote-name">{{ agent }}</span>
+          <span class="cells" aria-hidden="true">{% for column in range(48) %}<i></i>{% endfor %}</span>
+        </div>
+        {% endfor %}
+        <div class="vote-row vote-team">
+          <span class="vote-name">{{ vote.team }}</span>
+          <span class="cells" aria-hidden="true">{% for column in range(48) %}<i></i>{% endfor %}</span>
+        </div>
+        <p class="vote-key" aria-hidden="true"><i></i> {{ vote.legend_right }} <i class="wrong"></i> {{ vote.legend_wrong }}</p>
+        <p class="vote-result" aria-live="polite"><strong>{{ vote.result | replace("{right}", 48 - vote.start) }}</strong> <span>{{ vote.some }}</span></p>
+        <p class="vote-one">{{ vote.one }}</p>
+        <p class="small-note">{{ vote.note }}</p>
+      </div>
+    </div>
 
-        <ul class="tags">
-          {% for tag in item.tags %}
-          <li>{{ tag }}</li>
-          {% endfor %}
-        </ul>
-
-        {{ field(item, "question") }}
-        {{ field(item, "next") }}
-
-        {% set visuals = [item.diagram, item.figure] | select("defined") | selectattr("exists") | list %}
-        {% set details = detail_fields | select("in", item.keys() | list) | list %}
-        {% if details or visuals %}
-        <details class="more">
-          <summary class="more-toggle">
-            <span class="more-closed">{{ site.ui.show_details }}</span>
-            <span class="more-open">{{ site.ui.hide_details }}</span>
-          </summary>
-          <div class="more-body">
-            {% for name in details %}
-            {{ field(item, name) }}
-            {% endfor %}
-            {# Diagram / figure: only when build.py found the file in static/. #}
-            {% for visual in visuals %}
-            {% include "partials/visual.html" %}
+    {# ---- 2. All 56 teams, 8 across and 7 down. #}
+    <div class="teams" id="teams" data-count="{{ teams.count }}">
+      <div class="teams-text">
+        <h3>{{ teams.title }}</h3>
+        <p>{{ teams.intro }}</p>
+        <div class="teams-controls" hidden>
+          <div role="group" aria-label="{{ teams.model_label }}" class="chips">
+            {% for model in teams.models %}
+            <button type="button" class="chip" data-model="{{ loop.index0 }}" aria-pressed="false"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="m{{ loop.index0 }}" cx="5" cy="5" r="5"/></svg>{{ model }}</button>
             {% endfor %}
           </div>
-        </details>
-        {% endif %}
-
-        {% set links = item.links %}
-        {% include "partials/links.html" %}
-      </article>
-      {% endfor %}
+          <div role="group" aria-label="{{ teams.kind_label }}" class="chips">
+            {% for key, label in teams.kinds.items() %}
+            <button type="button" class="chip" data-kind="{{ key }}" aria-pressed="{{ 'true' if key == 'all' else 'false' }}">{{ label }}</button>
+            {% endfor %}
+          </div>
+          <p class="teams-count" aria-live="polite">{{ teams.count | replace("{n}", teams.expected) }}</p>
+        </div>
+      </div>
+      <svg class="teams-grid" viewBox="0 0 304 238" role="img" aria-label="{{ teams.alt }}">
+        {% for item in teams["items"] %}
+        {{ team(item, 7 + (loop.index0 % 8) * 38, 6 + (loop.index0 // 8) * 34) }}
+        {% endfor %}
+      </svg>
     </div>
+
+    {# ---- 3. The study. #}
+    <div class="study">
+      <div class="study-head">
+        <h3>{{ study.title }}</h3>
+        <p class="muted">{{ study.meta }}</p>
+        {{ tags(study.tags) }}
+        <p>{{ study.next }}</p>
+        {% set links = study.links %}
+        {% include "partials/links.html" %}
+      </div>
+      <div>
+        <h4>{{ research.labels.setup }}</h4>
+        <ul class="plain-list">
+          {% for line in study.setup %}<li>{{ line }}</li>{% endfor %}
+        </ul>
+        <h4>{{ research.labels.built }}</h4>
+        <p>{{ study.built }}</p>
+        <details class="more">
+          <summary>{{ site.ui.show_details }}</summary>
+          {% set visual = study.diagram %}
+          {% include "partials/visual.html" %}
+        </details>
+      </div>
+    </div>
+
+    {# ---- 4. RAG review paper. #}
+    <article class="paper-block" aria-labelledby="rag-title">
+      <h3 id="rag-title">{{ paper.title }}</h3>
+      <p class="muted">{{ paper.meta }}</p>
+      <p class="paper-question">{{ paper.question }}</p>
+
+      <h4>{{ paper.pipeline_title }}</h4>
+      <ol class="pipeline">
+        {% for step in paper.pipeline %}
+        <li>
+          <h5>{{ step.stage }}</h5>
+          <ul>{% for problem in step.problems %}<li>{{ problem }}</li>{% endfor %}</ul>
+        </li>
+        {% endfor %}
+      </ol>
+
+      <details class="more">
+        <summary>{{ site.ui.show_details }}</summary>
+        <div class="more-grid">
+          {% for name in ["method", "findings", "contribution", "next", "limits"] %}
+          <div>
+            <h4>{{ research.labels[name] }}</h4>
+            {% if name == "findings" %}
+            <ul class="plain-list">{% for line in paper[name] %}<li>{{ line }}</li>{% endfor %}</ul>
+            {% else %}
+            <p>{{ paper[name] }}</p>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </details>
+      {% set links = paper.links %}
+      {% include "partials/links.html" %}
+    </article>
   </div>
 </section>

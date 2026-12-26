@@ -2,9 +2,11 @@
   One case-study page per project in content/projects.yaml (build.py passes
   the project as `project`). Sections appear only when the project has
   them: Hostel has no Security/Testing, so those are skipped.
-  `screenshots` isn't rendered yet: it's empty (to be added later).
+  Screenshots: CampusHub shows its stage-by-stage tour, Hostel its cover
+  and `screenshots`.
 #}
 {% extends "base.html" %}
+{% from "partials/macros.html" import tags, window %}
 
 {% set nav_sections = site.nav | map(attribute="id") | list %}
 {% set is_home = false %}
@@ -16,25 +18,29 @@
 
 {# Build the list of sections once; the table of contents and the page body
    both use it, so they can never disagree. #}
-{% set sections = ["problem", "role", "architecture", "decisions"]
+{% set sections = ["problem", "role", "screenshots", "architecture", "decisions"]
    + (["security"] if project.security is defined else [])
    + (["testing"] if project.testing is defined else []) %}
+
+{% block scripts %}
+  {% if project.tour is defined %}<script src="/js/tour.js" defer></script>{% endif %}
+{% endblock %}
 
 {% block content %}
 <article class="case" aria-labelledby="case-title">
   <header class="case-header">
     <div class="container">
       <p class="back-link-wrap"><a class="back-link" href="/#projects">{{ labels.back }}</a></p>
-      <p class="status-pill status-{{ project.status_kind }}">{{ project.status }}</p>
       <h1 id="case-title" class="case-title" data-vt="{{ project.slug }}">{{ project.title }}</h1>
       <p class="case-subtitle">{{ project.subtitle }}</p>
-      <ul class="tags">
-        {% for tech in project.stack %}
-        <li>{{ tech }}</li>
-        {% endfor %}
-      </ul>
+      <p class="status">{{ project.status }}</p>
+      {{ tags(project.stack) }}
       {% set links = project.links %}
       {% include "partials/links.html" %}
+      <div class="case-cover">
+        {{ window(project.cover, eager=true) }}
+        {% if project.phone is defined %}<img class="phone" src="{{ project.phone.file }}" alt="{{ project.phone.alt }}" width="{{ project.phone.width }}" height="{{ project.phone.height }}" decoding="async">{% endif %}
+      </div>
     </div>
   </header>
 
@@ -60,25 +66,38 @@
         <p>{{ project.role }}</p>
       </section>
 
+      <section id="screenshots" class="case-section" aria-labelledby="screenshots-title">
+        <h2 id="screenshots-title">{{ labels.screenshots }}</h2>
+        {% if project.tour is defined %}
+        {% include "partials/tour.html" %}
+        {% endif %}
+        {% for shot in project.screenshots | default([]) %}
+        <figure class="shot">{{ window(shot) }}<figcaption>{{ shot.caption }}</figcaption></figure>
+        {% endfor %}
+        <p class="small-note">{{ site.ui.demo_data }}</p>
+      </section>
+
       <section id="architecture" class="case-section" aria-labelledby="architecture-title">
         <h2 id="architecture-title">{{ labels.architecture }}</h2>
         <p>{{ project.architecture.text }}</p>
         {# Diagrams appear only once build.py finds the file (Step 8). #}
-        {% for visual in project.architecture.diagrams if visual.exists %}
-        {% include "partials/visual.html" %}
-        {% endfor %}
+        <div class="diagrams">
+          {% for visual in project.architecture.diagrams if visual.exists %}
+          {% include "partials/visual.html" %}
+          {% endfor %}
+        </div>
       </section>
 
       <section id="decisions" class="case-section" aria-labelledby="decisions-title">
         <h2 id="decisions-title">{{ labels.decisions }}</h2>
-        <ol class="decision-list">
+        <ul class="decision-list">
           {% for decision in project.decisions %}
-          <li class="card decision-card">
+          <li>
             <h3 class="decision-title">{{ decision.title }}</h3>
             <p>{{ decision.body }}</p>
           </li>
           {% endfor %}
-        </ol>
+        </ul>
       </section>
 
       {% for key in sections if key in ["security", "testing"] %}

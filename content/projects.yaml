@@ -9,6 +9,7 @@ labels:
   security: "Security"
   testing: "Testing"
   toc: "On this page"
+  screenshots: "Screenshots"
   back: "Back to projects"
 
 items:
@@ -16,11 +17,11 @@ items:
     page: "/campushub.html"
     title: "CampusHub"
     subtitle: "Campus event management platform"
-    status: "Complete — not deployed yet"
+    status: "Finished, not deployed right now"
     status_kind: "complete"
     stack: ["Python", "Flask", "SQLAlchemy", "PostgreSQL", "pytest", "GitHub Actions"]
-    description: "A Flask platform that runs the full lifecycle of a campus event for 4 roles, with QR attendance, PDF certificates, 351 tests and CI. By Aarif Mushtaq."
-    card: "A Flask platform that runs the full lifecycle of a campus event for 4 roles, with QR attendance, PDF certificates, 351 tests and CI."
+    description: "A Flask platform that runs the full lifecycle of a campus event for 4 roles, with QR attendance, PDF certificates, 350+ tests and CI. By Aarif Mushtaq."
+    card: "A Flask platform that runs the full lifecycle of a campus event for 4 roles, with QR attendance, PDF certificates, 350+ tests and CI."
     problem: "Running a campus event involves several people. An organiser proposes it, the department approves it, logistics prepares it, and students attend and need certificates. CampusHub puts the whole lifecycle (Draft → Submitted → Approved or Rejected → Published → Completed; a rejected event goes back to Draft) in one web app, with a separate role for each person."
     role: "Solo project. I designed and built it with AI assistance (Claude), and I can walk through and explain every module."
     architecture:
@@ -40,23 +41,65 @@ items:
       - title: "Partial unique indexes"
         body: "Exactly one Organizer and one Logistics account are enforced at the database level."
     security: "Hashed passwords, CSRF protection, role checks on every route, login throttling, safe file uploads, security headers, expiring password-reset links."
-    testing: "351 pytest tests. GitHub Actions runs Ruff (lint) and pytest, in parallel, on every push and pull request. Schema changes go through 11 Alembic migrations. Tested on PostgreSQL 16."
-    screenshots: []   # TODO(Aarif): 4–5 screenshots with demo data only, after confirming the UI says "CampusHub".
+    testing: "More than 350 pytest tests. GitHub Actions runs Ruff (lint) and pytest, in parallel, on every push and pull request. Schema changes go through 11 Alembic migrations. Tested on PostgreSQL 16."
+    cover:
+      file: "/img/shots/campushub-student.webp"
+      alt: "CampusHub student dashboard with the next event, a QR ticket button and participation counts"
+    phone:
+      file: "/img/shots/campushub-phone.webp"
+      alt: "A CampusHub event ticket on a phone"
+    # One event, stage by stage. Shown as tabs on the home page and as
+    # screenshots on the case-study page.
+    tour_title: "Follow one event from proposal to certificate"
+    tour:
+      - stage: "Draft"
+        who: "Organizer"
+        text: "The organizer writes the proposal and saves it as a draft."
+        file: "/img/shots/campushub-1-draft.webp"
+        alt: "Create event form in the organizer workspace"
+      - stage: "Submitted"
+        who: "Department"
+        text: "The department reads it, then approves it or rejects it with remarks."
+        file: "/img/shots/campushub-2-submitted.webp"
+        alt: "Proposal review page with Approve and Reject buttons"
+      - stage: "Approved"
+        who: "Logistics"
+        text: "Approval creates the event-day checklist: venue, projector, microphones."
+        file: "/img/shots/campushub-3-approved.webp"
+        alt: "Event-day checklist in the logistics workspace"
+      - stage: "Published"
+        who: "Students"
+        text: "Students register and get a ticket with a signed QR code. Every entry and exit is scanned."
+        file: "/img/shots/campushub-4-published.webp"
+        alt: "Student ticket with a QR code and the time spent inside the event"
+      - stage: "Completed"
+        who: "Everyone"
+        text: "Students who stayed long enough get a PDF certificate, and anyone can check online that it's real."
+        file: "/img/shots/campushub-5-completed.webp"
+        alt: "Public page showing that a certificate is verified"
+    highlights:
+      - value: "350+"
+        text: "automated tests, run on every push"
+      - value: "25"
+        text: "service modules hold the rules"
+      - value: "4"
+        text: "roles, each with its own workspace"
+      - value: "11"
+        text: "database migrations"
+
     reflection_title: "What I'd do differently"
     reflection:
       - "Deploy early and keep it live. My first deployment went down when the free hosting tier ended."
       - "Write the core modules myself before using AI, so understanding comes before speed."
     links:
-      - label: "Code available on request (private repository)"
-        href: ""
-      - label: "Live demo: coming after redeployment"
-        href: ""
+      - label: "Code on GitHub"
+        href: "https://github.com/aarif-ai/CampusHub"
 
   - slug: "hostel"
     page: "/hostel.html"
     title: "Hostel Management System"
     subtitle: "Hostel administration web app"
-    status: "Complete — not deployed"
+    status: "Finished, never deployed"
     status_kind: "complete"
     stack: ["Python", "Flask", "SQLite", "Bootstrap", "JavaScript"]
     description: "A Flask and SQLite admin app for rooms, attendance, fees, complaints, visitors and food-wastage fines. Semester 2 group project; I wrote all the code."
@@ -77,12 +120,39 @@ items:
         body: "Each recorded wastage incident carries a ₹20 fine. The admin applies a student's monthly total as a pending \"Food Wastage Fine\" fee."
       - title: "Admin login"
         body: "Hashed passwords (werkzeug) and Flask's session-based authentication."
-    screenshots: []   # TODO(Aarif): 2–3 screenshots with demo data only.
-    reflection_title: "Known gaps (fixing now)"
+    cover:
+      file: "/img/shots/hostel-dashboard.webp"
+      alt: "Hostel admin dashboard with counts for students, rooms, fees and complaints, and an attendance chart"
+    screenshots:
+      - file: "/img/shots/hostel-student.webp"
+        alt: "A student's profile with attendance, fees, wastage events and complaints in one place"
+        caption: "Everything about one student on a single page."
+      - file: "/img/shots/hostel-rooms.webp"
+        alt: "Room list showing which rooms are occupied and which are vacant"
+        caption: "Room occupancy, floor by floor."
+
+    reflection_title: "Known gaps"
     reflection:
       - "The secret key is hard-coded."
       - "There are no automated tests."
       - "It isn't deployed."
     links:
-      - label: "GitHub"
+      - label: "Code on GitHub"
         href: "https://github.com/aarif-ai/Hostel-Management-System"
+
+# Smaller entries without a case-study page.
+more:
+  - title: "RollSnap"
+    status: "Planning"
+    text: "An Android app that replaces the roll call with photos of the class. The teacher confirms the result. I'm building it with my classmate Suhaib Nazir."
+    stack_label: "Planned with"
+    stack: ["Flutter", "FastAPI", "PostgreSQL"]
+    links: []
+  - title: "This website"
+    status: "Live"
+    text: "A Python script builds these pages from plain text files. It refuses to publish if a link is broken, an image is missing or my phone number slips in. Built with Claude Code."
+    stack_label: "Made with"
+    stack: ["Python", "Jinja2", "JavaScript"]
+    links:
+      - label: "Code on GitHub"
+        href: "https://github.com/aarif-ai/Aarif-Mushtaq-Portfolio"

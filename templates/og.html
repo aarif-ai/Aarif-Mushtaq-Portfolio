@@ -1,81 +1,44 @@
 {#
   Social preview image (1200×630), drawn as a web page and photographed by
   scripts/make_og.py with headless Chrome. DEV-ONLY: build.py never renders
-  this file and it is never published, so inline <style> is fine here
-  (the site's Content Security Policy doesn't apply).
-  `root` is the project folder as a file:// URL, for fonts and the photo.
-  Colours are the site's dark-theme tokens (static/css/site.css).
-  Text from site.yaml: person.name, hero.eyebrow, hero.availability.
+  this file, so inline <style> is fine here. `root` is the project folder as
+  a file:// URL. Colours are the dark tokens from static/css/site.css.
 #}
+{% from "partials/macros.html" import team %}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <style>
   @font-face {
-    font-family: "Inter";
-    src: url("{{ root }}/static/fonts/InterVariable-latin.woff2") format("woff2");
-    font-weight: 400 700;
-  }
-  @font-face {
-    font-family: "JetBrains Mono";
-    src: url("{{ root }}/static/fonts/JetBrainsMono-latin.woff2") format("woff2");
-    font-weight: 400 600;
+    font-family: "Mona Sans";
+    src: url("{{ root }}/static/fonts/MonaSans-latin.woff2") format("woff2");
+    font-weight: 200 900; font-stretch: 75% 125%;
   }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body { position: relative; background: #0a0e14; color: #e6edf3; font-family: "Inter", sans-serif; }
-
-  /* soft teal glow behind the photo, faint indigo top-left */
-  .glow {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(520px 420px at 80% 50%, rgba(94, 234, 212, 0.13), transparent 70%),
-      radial-gradient(620px 420px at 0% 0%, rgba(129, 140, 248, 0.09), transparent 70%);
-  }
-  .wrap {
-    position: absolute; inset: 0 0 8px;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 56px; padding: 0 88px;
-  }
-  .eyebrow {
-    margin: 0 0 26px; color: #5eead4;
-    font-family: "JetBrains Mono", monospace; font-size: 21px; letter-spacing: 0.01em;
-    white-space: nowrap;
-  }
-  h1 {
-    margin: 0 0 30px; font-size: 96px; font-weight: 700;
-    line-height: 1; letter-spacing: -0.035em;
-  }
-  .availability {
-    display: flex; align-items: flex-start; gap: 14px;
-    margin: 0; color: #9aa7b6; font-size: 28px; line-height: 1.35;
-  }
-  .availability::before {
-    content: ""; flex: none; width: 12px; height: 12px; margin-top: 0.5em;
-    border-radius: 50%; background: #5eead4;
-  }
-  /* round photo, thin teal ring with a gap, soft glow — as in the hero */
-  .photo {
-    flex: none; width: 330px; height: 330px; border-radius: 50%;
-    box-shadow: 0 0 0 8px #0a0e14, 0 0 0 10px #5eead4, 0 0 90px 18px rgba(94, 234, 212, 0.25);
-  }
-  /* thin teal → indigo line along the bottom */
-  .line {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
-    background: linear-gradient(90deg, #5eead4, #818cf8);
-  }
+  body { position: relative; background: #0d1f1a; color: #f0f5ef; font-family: "Mona Sans", sans-serif; }
+  .sun { position: absolute; right: 60px; top: 44px; width: 500px; height: 500px; border-radius: 50%; background: #f4b63f; }
+  .photo { position: absolute; right: 90px; bottom: 54px; width: 390px; }
+  .copy { position: absolute; left: 72px; top: 88px; }
+  h1 { margin: 0 0 36px; font-size: 114px; font-weight: 800; font-stretch: 122%; line-height: 0.92; letter-spacing: -0.04em; }
+  p { margin: 0 0 14px; font-size: 32px; font-weight: 550; line-height: 1.25; }
+  .hire { color: #f4b63f; }
+  svg { position: absolute; left: 0; bottom: 26px; width: 1200px; }
+  svg path { fill: none; stroke: #6d8c80; }
+  .m0 { fill: #f4b63f } .m1 { fill: #ff8f66 } .m2 { fill: #b3a4ff }
+  .m3 { fill: #64bdf5 } .m4 { fill: #86d993 } .m5 { fill: #f486ad }
 </style>
 </head>
 <body>
-  <div class="glow"></div>
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">{{ site.hero.eyebrow }}</p>
-      <h1>{{ site.person.name }}</h1>
-      <p class="availability">{{ site.hero.availability }}</p>
-    </div>
-    <img class="photo" src="{{ root }}/static{{ site.person.photo }}" alt="">
+  <div class="sun"></div>
+  <img class="photo" src="{{ root }}/static{{ site.person.photo }}" alt="">
+  <div class="copy">
+    <h1>{{ site.person.name.split() | join("<br>" | safe) }}</h1>
+    <p>AI and Data Science<br>University of Kashmir</p>
+    <p class="hire">Looking for AI/ML internships</p>
   </div>
-  <div class="line"></div>
+  <svg viewBox="0 0 1344 22">
+    {% for item in research.teams["items"] %}{{ team(item, loop.index0 * 24, 0) }}{% endfor %}
+  </svg>
 </body>
 </html>

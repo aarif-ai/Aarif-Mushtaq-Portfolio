@@ -10,7 +10,7 @@ This is a long-lived site: Aarif updates it every few months (next: March 2027) 
 - Empty lists (`screenshots: []`, `photos: []`) and `TODO` comments mean "not available yet" → render nothing, never a placeholder.
 - Forbidden on the site, always:
   - The CampusHub AI Event Assistant (not working yet) — no mention at all.
-  - Any results, accuracy numbers, charts or conclusions for the Agent Diversity research (none exist). Decorative animations must never look like data.
+  - Any results, accuracy numbers, charts or conclusions for the Agent Diversity research. Results exist (frozen 19 Dec 2026) but are unpublished: add them only after Aarif approves the exact text in `content/research.yaml`. The vote explainer is a made-up example and must keep its note saying so.
   - Lines-of-code counts. Skill bars, percentages, star ratings or level meters.
   - Chatbots, AI widgets, analytics, trackers, cookie banners. Phone number.
   - The phrases "vector database" or "semantic search" for CampusHub.
@@ -21,57 +21,45 @@ This is a long-lived site: Aarif updates it every few months (next: March 2027) 
 ## 2. Stack
 - **Python 3.11 + Jinja2 + PyYAML** → static HTML. `build.py` renders `templates/` with `content/*.yaml` into `dist/` and copies `static/` into `dist/` (except `originals/` folders and `diagrams/`, which are inlined into pages).
 - Front end: hand-written HTML, CSS and vanilla JavaScript. No React, Vue, Tailwind, jQuery, GSAP or any CDN. No npm.
-- Fonts: self-hosted WOFF2 in `static/fonts/` — Inter (variable) for text, JetBrains Mono for labels/code. Latin subset only, `font-display: swap`, keep the font licence files. Preload only the body font.
+- Fonts: self-hosted WOFF2 in `static/fonts/` — Mona Sans (variable width and weight) for everything. Latin subset only, `font-display: swap`, keep the font licence files. Preload only the body font.
 - `dist/` is generated: never edit it by hand, never commit it.
 
 ```
-content/      site.yaml research.yaml projects.yaml skills.yaml now.yaml leadership.yaml resume.yaml
+content/      site.yaml research.yaml projects.yaml skills.yaml education.yaml leadership.yaml journey.yaml resume.yaml
 templates/    base.html  index.html  case_study.html  resume.html  404.html
               view-transitions.css  (rendered into dist/css/)
-              og.html               (dev-only: drawn into static/img/og.png, never published)
+              og.html, resume_pdf.html   (dev-only: drawn into og.jpg and the resume PDF)
               partials/*.html       (incl. macros.html)
 static/       css/  js/  fonts/  diagrams/ (inlined, not copied)
               img/   (originals/ git-ignored)     docs/  (originals/ git-ignored)
               favicon.ico  favicon-16.png  favicon-32.png  apple-touch-icon.png
-scripts/      make_public_resume.py  make_icons.py  make_og.py   (maintenance; need requirements-dev.txt)
+scripts/      make_icons.py  make_og.py  make_resume_pdf.py   (maintenance; need requirements-dev.txt)
 build.py  requirements.txt  requirements-dev.txt  netlify.toml  .gitattributes
 README.md  CLAUDE.md  BUILD_STEPS.md
 dist/         ← generated output (git-ignored); Netlify publishes this
 ```
 Local run: `python build.py` then `python -m http.server 8000 --directory dist`.
 
-## 3. Design system — "research lab, dark first"
-- Feel: precise, calm, technical, premium. Dark theme by default with a light theme toggle; follows `prefers-color-scheme` until the visitor chooses.
-- Colour via CSS custom properties only. Starting point (adjust only to pass contrast): background `#0a0e14`, surface `#111823`, border `#1e2a3a`, text `#e6edf3`, muted `#9aa7b6`, accent `#5eead4` (teal), accent-2 `#818cf8` (indigo). Light theme equivalents with the same contrast. Every text/background pair ≥ 4.5:1 (≥ 3:1 for large text and UI borders).
-- Type scale with `clamp()`; body 1rem–1.125rem, line-height ~1.6, max line length ~70ch. Mono font for eyebrows, tags, dates, status pills.
-- Layout: mobile-first; content max-width ~1100px; generous spacing on an 8px scale. Home page: sticky header with section links and active-section highlight.
-- Components: status pill (ongoing = accent, complete = accent-2), tech tags, cards with subtle border + hover glow, stat counters, timeline, decision cards, sticky table of contents on case studies.
+## 3. Design system: pine and saffron (redesigned 27 Dec 2026)
+- Idea: Kashmir (pine green, saffron) plus Aarif's research (the 56 three-agent teams, drawn as triangles). The row of 56 triangles under the hero is the site's signature.
+- Colour: CSS custom properties in `site.css` §2–3 only. Pine background `#0d1f1a`, raised `#14302a`, saffron accent `#f4b63f`, crocus violet `#b8abff`. `--m0`–`--m5` are the six models and mean nothing else. Dark by default, follows the system, with a light theme. The header and hero are dark in both themes. Text contrast ≥ 4.5:1.
+- Type: Mona Sans only (one variable file). Wide (`font-stretch` 108–122%) for headings, normal for text, narrow only on the VERITAS posters.
+- Headings say something ("Things I've built"), text is sentence case. No small labels above headings, no numbered sections, no card grids: sections are separated by space, a rule or the raised background.
+- The opening photo is a cut-out in front of a saffron circle; never alter the face. Photos and icons come from `scripts/make_icons.py`; the originals stay git-ignored. Screenshots in `static/img/shots/` show demo data only (1440×900).
 
-## 4. Motion (beautiful, but never at the cost of speed or accessibility)
-Allowed effects — and only these unless Aarif approves more:
-1. **Hero network canvas**: slow drifting nodes joined by faint lines (a nod to LLM agent teams). `<canvas aria-hidden="true">`, ≤ 60 nodes, device-pixel-ratio capped at 2, paused when off-screen (IntersectionObserver) or tab hidden. Reduced motion → draw one static frame.
-2. **Scroll reveal**: sections fade/rise in using CSS scroll-driven animations (`animation-timeline: view()`) inside `@supports (animation-timeline: view())`. Without support, content is simply visible.
-3. **Reading progress bar**: `animation-timeline: scroll(root)`, CSS only.
-4. **Stat count-up**: the HTML always contains the final number; JS animates from 0 once when visible. Reduced motion or no JS → final number shown.
-5. **Card glow**: radial highlight that follows the pointer via CSS variables set on `pointermove`. No effect on touch devices.
-6. **Page transitions** between home and case studies: cross-document View Transitions (`@view-transition { navigation: auto; }`) with shared names on project titles.
-7. **Diagram draw-in**: SVG strokes animate with `stroke-dashoffset` on a view timeline.
-8. **Theme toggle**: smooth colour transition; choice saved in `localStorage` (wrapped in try/catch).
-9. **Hover lift** (mouse only, approved later): cards rise 3px (via `translate`, so it never fights the scroll reveal's `transform`), buttons 1px; 150–200ms.
-10. **`<details>` fade** (approved later): "Show full details" content fades and drops in on open (300ms) and the chevron turns; closing is instant.
-11. **Mobile menu** (approved later): the Menu button opens and closes the link panel (also closes on Escape and on choosing a link). It appears instantly; any future open/close animation must follow the rules below.
-12. **Contact arrow nudge** (approved later): the ↗ arrow on the LinkedIn/GitHub tiles moves 2px up-right on hover/focus (200ms, `translate`).
-Rules for every effect:
-- Animate only `transform` and `opacity` (plus `stroke-dashoffset` for diagrams). 150–600ms, ease-out. Nothing loops except the hero canvas.
-- Everything (items 1–12) is wrapped in `@media (prefers-reduced-motion: no-preference)` or checked with `matchMedia` in JS. The site must look complete and polished with all motion off.
-- No scroll-jacking, no custom cursor, no autoplay video, no parallax on text.
+## 4. Motion
+1. **Opening, once:** sun and photo rise, name rises, the 56-team border is revealed left to right.
+2. **Answers to the visitor:** vote slider (`vote.js`), team filter (`teams.js`), CampusHub tour tabs (`tour.js`), `<details>`, theme toggle, mobile menu.
+3. **Diagram draw-in** and the header turning solid use CSS scroll timelines.
+4. **Page transitions** between home and case studies (View Transitions).
+Rules: 150–600 ms (the opening may take longer), nothing loops, no fade-in on every section, no scroll-jacking, no custom cursor. All of it is off under `prefers-reduced-motion`, and the page is complete without JavaScript.
 
 ## 5. Accessibility (WCAG 2.1 AA)
 Semantic landmarks, `lang="en"`, one `<h1>` per page, ordered headings, skip link, visible focus styles (`:focus-visible`), full keyboard use, theme toggle is a `<button>` with `aria-pressed`, meaningful `alt` text from YAML, link text says where it goes, no information by colour alone.
 
 ## 6. Performance budget (mobile)
 - Lighthouse ≥ 95 in Performance, Accessibility, Best Practices, SEO.
-- JS ≤ 30 KB total (uncompressed), CSS ≤ 48 KB, fonts ≤ 150 KB total, each image ≤ 150 KB `.webp` with `width`/`height`, `loading="lazy"` below the fold. PNG is allowed only for `og.png` (link previews) and the favicons/apple-touch icon (`.ico`/`.png`), where `.webp` isn't widely supported.
+- JS ≤ 30 KB total (uncompressed), CSS ≤ 48 KB, fonts ≤ 150 KB total, each image ≤ 150 KB `.webp` with `width`/`height`, `loading="lazy"` below the fold. JPEG is allowed only for `og.jpg` (link previews) and PNG only for the favicons/apple-touch icon (`.ico`/`.png`), where `.webp` isn't widely supported.
 - No layout shift (CLS < 0.05). Scripts loaded with `defer`. The only blocking script allowed is a tiny theme script in `<head>` to avoid a colour flash.
 - Content Security Policy in `netlify.toml` allows only `'self'` — so no inline `<script>` or inline `style=""` attributes; put everything in files.
 

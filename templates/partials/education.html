@@ -1,0 +1,27 @@
+{# Education from content/education.yaml. An empty `result` shows nothing. #}
+{% from "partials/macros.html" import section_title with context %}
+
+<section id="education" class="section section-raised" aria-labelledby="education-title">
+  <div class="container">
+    {{ section_title("education") }}
+    <p class="lead">{{ education.degree }}</p>
+    <p class="muted">{{ education.place }}, {{ education.years }}</p>
+
+    <div class="semesters">
+      {% for semester in education.semesters %}
+      <div>
+        <h3>{{ semester.name }}</h3>
+        {% if semester.result %}<p class="result">{{ semester.result }}</p>{% endif %}
+        <ul>{% for course in semester.courses %}<li>{{ course }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h3 class="school-title">{{ education.school_label }}</h3>
+    <dl class="school">
+      {% for item in education.school %}
+      <div><dt>{{ item.name }}</dt><dd>{{ item.place }}</dd><dd class="result">{{ item.result }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>

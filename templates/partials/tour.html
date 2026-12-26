@@ -1,0 +1,24 @@
+{#
+  CampusHub, one event stage by stage (`project.tour`).
+  js/tour.js turns the list into tabs. Without JavaScript every stage is
+  simply shown, one under the other. The case-study page uses it too.
+#}
+{% from "partials/macros.html" import window %}
+<div class="tour" id="tour">
+  <ol class="tour-tabs">
+    {% for step in project.tour %}
+    <li class="tour-step">
+      <div class="tour-tab" data-panel="tour-{{ loop.index }}">
+        <span class="tour-stage">{{ step.stage }}</span>
+        <span class="tour-who">{{ step.who }}</span>
+        <span class="tour-text">{{ step.text }}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="tour-panels">
+    {% for step in project.tour %}
+    <div class="tour-panel" id="tour-{{ loop.index }}">{{ window(step) }}</div>
+    {% endfor %}
+  </div>
+</div>

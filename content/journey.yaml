@@ -1,0 +1,25 @@
+# Journey: past (oldest first), now, and next. Only dated facts that are true.
+# Update `now` and `next` whenever they change.
+past:
+  - when: "2025"
+    what: "Started my B.Tech in AI and Data Science."
+  - when: "Semester 2, 2026"
+    what: "Built the Hostel Management System with Flask and SQLite."
+  - when: "September 2026"
+    what: "Founded the VERITAS Language Club and ran its first debate."
+  - when: "October 2026"
+    what: "Started faculty-supervised research on teams of language models."
+  - when: "November 2026"
+    what: "Finished CampusHub, defended my review paper on RAG, and put this website online."
+  - when: "December 2026"
+    what: "Finished the research experiments and made CampusHub's code public."
+now_label: "Now"
+now:
+  - "Writing the research paper."
+  - "Planning RollSnap with Suhaib."
+next_label: "January to March 2027"
+next:
+  - "Data structures and algorithms in Python, every day."
+  - "A course on RAG and AI agents, and one serious project with them."
+  - "Rebuilding the core parts of my own projects without AI."
+  - "VERITAS starts again in March."

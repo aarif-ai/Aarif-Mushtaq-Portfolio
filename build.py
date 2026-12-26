@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from itertools import combinations_with_replacement
 from datetime import datetime
 import shutil
 import sys
@@ -208,6 +209,27 @@ def add_page_flags(content: dict[str, Any]) -> None:
             raise SystemExit(f"Build failed: project '{slug}' has page "
                              f"'{project['page']}', expected '/{slug}.html'")
         project["has_page"] = has_template
+
+
+def add_teams(content: dict[str, Any]) -> None:
+    """Work out every three-agent team for the research section.
+
+    A team is 3 models picked from the list, order ignored, repeats allowed
+    (a "multiset"): combinations_with_replacement gives exactly those. With
+    6 models that is 6 same-model + 30 two-and-one + 20 all-different = 56.
+    Each team gets its model numbers (0-5, used for colours and filtering),
+    its kind and its names. Sorted by kind, so the grid reads same → mixed.
+    """
+    teams = content["research"]["teams"]
+    names = teams["models"]
+    kinds = {1: "same", 2: "pair", 3: "mixed"}      # by number of distinct models
+    items = [{"models": combo, "kind": kinds[len(set(combo))],
+              "names": " + ".join(names[i] for i in combo)}
+             for combo in combinations_with_replacement(range(len(names)), 3)]
+    if len(items) != teams["expected"]:
+        raise SystemExit(f"Build failed: {len(items)} teams, expected {teams['expected']}")
+    order = list(kinds.values())
+    teams["items"] = sorted(items, key=lambda team: order.index(team["kind"]))
 
 
 def italic(text: str) -> Markup:
@@ -460,18 +482,26 @@ def check_head_tags(html: str) -> list[str]:
 
 
 def check_og_image(content: dict[str, Any]) -> list[str]:
-    """The social preview image must exist in dist/ and be 1200×630 pixels.
+    """The social preview image must exist in dist/ and be a 1200×630 JPEG.
 
-    PNG stores width and height as two 4-byte numbers at bytes 16–24.
+    A JPEG is a list of segments: FF, a type byte, a 2-byte length, data.
+    The first "start of frame" segment (type C0 or C2) holds the height and
+    width, so the loop hops from segment to segment until it finds one.
     """
     path = DIST_DIR / content["site"]["seo"]["image"].lstrip("/")
     if not path.is_file():
         return [f"{path.relative_to(DIST_DIR).as_posix()} is missing "
                 "(run: python scripts/make_og.py)"]
-    header = path.read_bytes()[:24]
-    size = (int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big"))
-    if header[:8] != b"\x89PNG\r\n\x1a\n" or size != (1200, 630):
-        return [f"{path.name} must be a 1200×630 PNG (got {size})"]
+    data = path.read_bytes()
+    size, position = None, 2
+    while data[:2] == b"\xff\xd8" and position + 9 <= len(data):
+        if data[position + 1] in (0xC0, 0xC2):
+            height = int.from_bytes(data[position + 5:position + 7], "big")
+            size = (int.from_bytes(data[position + 7:position + 9], "big"), height)
+            break
+        position += 2 + int.from_bytes(data[position + 2:position + 4], "big")
+    if size != (1200, 630):
+        return [f"{path.name} must be a 1200×630 JPEG (got {size})"]
     return []
 
 
@@ -570,6 +600,7 @@ def main() -> int:
         site_url = check_site_url(content)
         add_file_flags(content)
         add_page_flags(content)
+        add_teams(content)
         prepare_dist()
         pages = render_pages(make_environment(), content)
         write_robots_and_sitemap(site_url, pages, content["site"]["last_updated"])

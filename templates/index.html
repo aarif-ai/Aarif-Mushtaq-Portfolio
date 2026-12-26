@@ -1,53 +1,61 @@
 {% extends "base.html" %}
+{% from "partials/macros.html" import team %}
 
-{# Section ids on this page that the header may link to. Add each id here
-   when its section is built (research, projects, skills, ...). #}
-{% set nav_sections = ["research", "projects", "skills", "journey", "now", "leadership", "about", "contact"] %}
+{# Section ids on this page that the header may link to. #}
+{% set nav_sections = ["research", "projects", "skills", "education", "leadership", "journey", "about", "contact"] %}
 {% set is_home = true %}
-{% set page_title = site.person.name ~ " — " ~ site.hero.eyebrow %}
+{% set page_title = site.person.name ~ ": " ~ site.hero.tagline %}
 {% set page_description = site.seo.home %}
 {% set page_path = "/" %}
 
 {% block scripts %}
-  <script src="/js/hero-network.js" defer></script>
-  <script src="/js/stats-count.js" defer></script>
-  <script src="/js/card-glow.js" defer></script>
+  <script src="/js/vote.js" defer></script>
+  <script src="/js/teams.js" defer></script>
+  <script src="/js/tour.js" defer></script>
   <script src="/js/nav-active.js" defer></script>
 {% endblock %}
 
 {% block content %}
 <section id="hero" class="hero" aria-labelledby="hero-name">
-  {# Decorative background: drifting nodes joined by faint lines. #}
-  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <picture class="hero-photo">
+    <source media="(max-width: 47.99rem)" srcset="{{ site.person.photo_small }}">
+    <img src="{{ site.person.photo }}" alt="{{ site.person.photo_alt }}"
+         width="1100" height="1559" fetchpriority="high" decoding="async">
+  </picture>
 
   <div class="container hero-inner">
-    {# Phones/tablets: portrait on top. From 64rem: text left, portrait right (CSS grid). #}
-    {# alt="": decorative here, the name is the heading right next to it #}
-    <img class="hero-photo" src="{{ site.person.photo }}" alt=""
-         width="440" height="440" fetchpriority="high" decoding="async">
-    <div class="hero-text">
-      <p class="eyebrow">{{ site.hero.eyebrow }}</p>
-      <h1 id="hero-name">{{ site.person.name }}</h1>
-      <p class="hero-positioning">{{ site.hero.positioning }}</p>
-      <p class="hero-availability">{{ site.hero.availability }}</p>
+    <h1 id="hero-name" class="hero-name">
+      {% for word in site.person.name.split() %}
+      <span class="hero-line"><span>{{ word }}</span></span>
+      {% endfor %}
+    </h1>
+    <p class="hero-positioning">{{ site.hero.positioning }}</p>
+    <p class="hero-availability">{{ site.hero.availability }}</p>
+    <ul class="button-row">
+      <li><a class="button button-primary" href="{{ site.links.resume }}">{{ site.link_labels.resume }}</a></li>
+      <li><a class="button" href="{{ site.links.github }}">{{ site.link_labels.github }}</a></li>
+      <li><a class="button" href="{{ site.links.linkedin }}">{{ site.link_labels.linkedin }}</a></li>
+      <li><a class="button" href="{{ site.links.email }}">{{ site.link_labels.email }}</a></li>
+    </ul>
+  </div>
 
-      <ul class="hero-actions">
-        <li><a class="button button-primary" href="{{ site.links.resume }}">{{ site.link_labels.resume }}</a></li>
-        <li><a class="button" href="{{ site.links.github }}">{{ site.link_labels.github }}</a></li>
-        <li><a class="button" href="{{ site.links.linkedin }}">{{ site.link_labels.linkedin }}</a></li>
-        <li><a class="button" href="{{ site.links.email }}">{{ site.link_labels.email }}</a></li>
-      </ul>
-    </div>
+  {# The border: all 56 teams in one row, like a woven edge. #}
+  <div class="strip">
+    <svg viewBox="0 0 1344 22" aria-hidden="true" focusable="false">
+      {% for item in research.teams["items"] %}
+      {{ team(item, loop.index0 * 24, 0) }}
+      {% endfor %}
+    </svg>
+    <p class="container strip-note">{{ site.hero.strip_note }} <a href="#teams">{{ site.hero.strip_link }}</a></p>
   </div>
 </section>
 
-{% include "partials/stats.html" %}
 {% include "partials/research.html" %}
 {% include "partials/projects.html" %}
 {% include "partials/skills.html" %}
-{% include "partials/journey.html" %}
-{% include "partials/now.html" %}
+{% include "partials/education.html" %}
 {% include "partials/leadership.html" %}
+{% include "partials/journey.html" %}
 {% include "partials/about.html" %}
 {% include "partials/contact.html" %}
 {% endblock %}

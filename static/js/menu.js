@@ -1,4 +1,4 @@
-/* Mobile "Menu" button for the header links (below 48rem; CSS decides).
+/* Mobile "Menu" button for the header links (below 64rem; CSS decides).
    - Adds .has-menu to the header: only then does CSS hide the links behind
      the button. Without JavaScript the links simply stay visible.
    - aria-expanded tells screen readers whether the panel is open.

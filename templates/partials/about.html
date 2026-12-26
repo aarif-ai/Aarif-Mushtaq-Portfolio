@@ -1,42 +1,29 @@
-{#
-  About from site.yaml `about`: a short intro, a facts strip and three blocks.
-  Reuses existing pieces: .card boxes (with the scroll reveal), the mono
-  .field-label style for small headings, .plain-list for the lines.
-  An item with `href` links to that section; `italic` turns *title* into <em>.
-#}
+{# About from site.yaml `about`. `italic` turns *title* into <em>. #}
 {% from "partials/macros.html" import section_title with context %}
+{% set portrait = site.person.portrait %}
 
 <section id="about" class="section" aria-labelledby="about-title">
-  <div class="container">
-    {{ section_title("about") }}
-    <p class="about-intro reveal">{{ site.about.intro }}</p>
-
-    <dl class="card fact-grid">
-      {% for fact in site.about.facts %}
-      <div>
-        <dt class="field-label">{{ fact.label }}</dt>
-        <dd>{{ fact.value }}</dd>
-      </div>
+  <div class="container about">
+    <img class="about-photo" src="{{ portrait.file }}" alt="{{ portrait.alt }}"
+         width="{{ portrait.width }}" height="{{ portrait.height }}" loading="lazy" decoding="async">
+    <div>
+      {{ section_title("about") }}
+      {% for text in site.about.intro %}
+      <p class="lead">{{ text }}</p>
       {% endfor %}
-    </dl>
-
-    <div class="about-blocks">
-      {% for block in site.about.blocks %}
-      <div class="card">
-        <h3 class="field-label">{{ block.heading }}</h3>
-        <ul class="plain-list about-list">
-          {% for item in block["items"] %}
-          <li>
-            {% if item.href is defined %}
-            <a href="{{ item.href }}">{{ item.text | italic }}</a>
-            {% else %}
-            {{ item.text | italic }}
-            {% endif %}
-          </li>
-          {% endfor %}
-        </ul>
+      <dl class="facts">
+        {% for fact in site.about.facts %}
+        <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+        {% endfor %}
+      </dl>
+      <div class="about-blocks">
+        {% for block in site.about.blocks %}
+        <div>
+          <h3>{{ block.heading }}</h3>
+          <ul class="plain-list">{% for item in block["items"] %}<li>{{ item | italic }}</li>{% endfor %}</ul>
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
   </div>
 </section>

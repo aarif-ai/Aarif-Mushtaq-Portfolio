@@ -23,7 +23,7 @@
 {% for item in site.nav %}{% set _ = nav_label.update({item.id: item.label}) %}{% endfor %}
 <div class="container resume-wrap">
   <p class="resume-actions">
-    {# The real ATS resume (phone number removed by scripts/make_public_resume.py). #}
+    {# The real ATS resume (made by scripts/make_resume_pdf.py). #}
     <a class="button button-primary" href="{{ site.links.resume_pdf }}" download>{{ site.ui.download_pdf }}</a>
   </p>
 
