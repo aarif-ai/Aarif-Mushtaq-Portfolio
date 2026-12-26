@@ -1,29 +1,45 @@
-# Aarif Mushtaq — Portfolio
+# Aarif Mushtaq: portfolio
 
-Static portfolio generated with Python (Jinja2 + YAML) and hand-written HTML, CSS and JavaScript.
+The code for my website: [aarif-mushtaq.netlify.app](https://aarif-mushtaq.netlify.app). It has my research, projects and resume.
 
-- `content/` — all site text as YAML (the only place to edit content)
-- `templates/` — Jinja2 page templates
-- `static/` — CSS, JS, fonts, images, diagrams, PDFs
-- `build.py` — renders everything into `dist/` (what Netlify publishes)
+There's no web framework. A Python script, `build.py`, reads the text from YAML files, puts it into Jinja2 templates and writes plain HTML to `dist/`. Netlify runs that script and publishes the folder. I keep the text separate from the templates so I can update a project without touching any HTML.
 
-Run locally (Windows Command Prompt):
-```
+I built it with Claude Code.
+
+## Folders
+
+| Path | What's in it |
+|---|---|
+| `content/` | All the text on the site, as YAML |
+| `templates/` | Jinja2 page templates |
+| `static/` | CSS, JavaScript, fonts, images, diagrams and PDFs |
+| `scripts/` | Tools I run by hand when the resume or photo changes |
+| `build.py` | Builds the site into `dist/` |
+
+## Run it
+
+On Windows:
+
+```bash
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 python build.py
 python -m http.server 8000 --directory dist
 ```
-## Maintenance scripts (not needed by Netlify)
-Install their tools once: `pip install -r requirements-dev.txt` (PyMuPDF and Pillow; `make_og.py` also needs Chrome, Edge or Chromium installed).
+
+Then open http://localhost:8000.
+
+## Scripts
+
+These need `pip install -r requirements-dev.txt`. Run `python build.py` again afterwards.
 
 | Script | Run it when | What it does |
 |---|---|---|
-| `python scripts/make_public_resume.py` | the resume PDF changes | Reads the private `static/docs/originals/Aarif_Mushtaq_Resume_v1.pdf` (git-ignored) and writes `static/docs/Aarif_Mushtaq_Resume.pdf` with the phone number removed, then verifies it. `--preview compare.png` saves a before/after image. |
-| `python scripts/make_icons.py` | the photo changes | From `static/img/originals/aarif-original.jpg` (git-ignored): the header avatar `img/aarif-64.webp`, `favicon.ico`, `favicon-16.png`, `favicon-32.png` and `apple-touch-icon.png`. `--preview zoom.png` shows the 32px icon enlarged. |
-| `python scripts/make_og.py` | name, eyebrow, availability or photo change | Renders `templates/og.html` with headless Chrome into the link-preview image `static/img/og.png` (1200×630). Set `CHROME` to the browser path if it isn't found. |
+| `scripts/make_public_resume.py` | the resume PDF changes | Makes a copy of the resume without my phone number, then checks that the number is gone |
+| `scripts/make_icons.py` | the photo changes | Makes the header photo and favicons |
+| `scripts/make_og.py` | my name, photo or headline changes | Makes the image shown when the site is shared. Needs Chrome, Edge or Chromium |
 
-Then run `python build.py` as usual.
+The first two read original files that are kept out of Git, so they only run on my laptop.
 
-Rules for contributors (including Claude Code): see `CLAUDE.md`. Build plan: `BUILD_STEPS.md`.
+The rules for editing the site are in [CLAUDE.md](CLAUDE.md), and the original build plan is in [BUILD_STEPS.md](BUILD_STEPS.md).
