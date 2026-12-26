@@ -34,7 +34,7 @@ research:
     bullets:
       - "Ran a controlled study of whether mixed-model three-agent LLM teams make fewer correlated errors than same-model teams: 6 open-weight 7–9B large language models (Qwen, Llama, Gemma, Granite, OLMo), 56 team configurations, 4 reasoning benchmarks (GSM8K, ARC-Challenge, MMLU-Pro, StrategyQA)."
       - "Built a reproducible evaluation pipeline in Python: vLLM offline batched inference on an NVIDIA A30 GPU with pinned model revisions, 500 frozen question IDs per benchmark (calibration/evaluation split) with SHA-256 data manifests, versioned prompts, and a pytest-tested answer parser and scorer."
-      - "Fixed the analysis plan before the main runs and kept decision, run and literature logs. Experiments are finished; the paper is being written."
+      - "Fixed the analysis plan before the main runs, kept decision, run and literature logs, and completed all experiments; paper in preparation."
   - title: "A Concentrated Review on Retrieval-Augmented Generation: Towards Reliable Question Answering over Real-World Educational Documents"
     meta: "Course research paper, Professional Practice & Digital Skills Lab; defended in viva; follow-up proposal prepared"
     when: "2026"
@@ -64,5 +64,5 @@ leadership:
     meta: "University of Kashmir, North Campus"
     when: "Sep 2026"
     bullets:
-      - "Started a language club with support from the Campus Director and a faculty advisor; organised 2 events with 100+ participants each, including the inaugural debate “VERITAS: The First Voice”, judged by department coordinators."
+      - "Started a language club with two fellow students, supported by the Campus Director and a faculty advisor; organised 2 events with 100+ participants each, including the inaugural debate “VERITAS: The First Voice”, judged by department coordinators."
       - "Planned each event: schedules, debate rules, judging sheets, official letters and certificates."

@@ -21,12 +21,13 @@
   .row { display: flex; justify-content: space-between; gap: 12pt; margin-top: 2.5pt; }
   .row span:last-child { white-space: nowrap; }
   .meta { font-style: italic; }
+  .row .keep { white-space: nowrap; }
   ul { margin: 0; padding-left: 12pt; }
 </style>
 </head>
 <body>
 <h1>{{ resume.name }}</h1>
-<p class="contact">{{ resume.contact.location }} · <a href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a> · <a href="{{ resume.contact.linkedin }}">LinkedIn</a> · <a href="{{ resume.contact.github }}">github.com/aarif-ai</a> · <a href="{{ site.url }}">{{ site.url | replace("https://", "") }}</a></p>
+<p class="contact">{{ resume.contact.location }} · {% if phone %}{{ phone }} · {% endif %}<a href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a> · <a href="{{ resume.contact.linkedin }}">LinkedIn</a> · <a href="{{ resume.contact.github }}">github.com/aarif-ai</a> · <a href="{{ site.url }}">{{ site.url | replace("https://", "") }}</a></p>
 
 <h2>Summary</h2>
 <p>{{ resume.summary }}</p>
@@ -39,7 +40,8 @@
 
 <h2>Research Experience</h2>
 {% for item in resume.research %}
-<div class="row"><strong>{{ item.title }}</strong><span>{{ item.when }}</span></div>
+{# "Real-World" stays on one line: text readers join a word split at its hyphen. #}
+<div class="row"><strong>{{ item.title | replace("Real-World", '<span class="keep">Real-World</span>' | safe) }}</strong><span>{{ item.when }}</span></div>
 <p class="meta">{{ item.meta }}</p>
 {% if item.bullets %}<ul>{% for line in item.bullets %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
 {% endfor %}
