@@ -52,7 +52,11 @@ ui:
   copy_email: "Copy email address"
   email_me: "Email me"
   copyright: "© 2026"
-  read_case: "Read the case study"
+  read_case: "See the full project"
+  read_study: "See how the study works"
+  read_review: "See the review"
+  home_research: "Back to research"
+
   demo_data: "Screens show made-up demo data."
 
 # Header section links. A link appears only once its section exists on the page.
@@ -81,7 +85,7 @@ headings:
   skills: "What I can do, and where I've done it"
   education: "What I'm studying"
   leadership: "I started a language club"
-  journey: "How I got here, and what's next"
+  journey: "How I got here"
   about: "Hi, I'm Aarif"
 
 hero:
@@ -123,7 +127,6 @@ about:
         - "I pin model versions and freeze question sets, so a run can be repeated."
         - "I keep a decision log and a run log for my research."
         - "I write tests and run them on every push (CampusHub)."
-        - "I use AI tools when I build, and I say so. My plan for this winter is to rebuild the core parts of my projects without them."
     - heading: "Outside code"
       items:
         - "I wrote a novella, *From Innocence to Ashes*."

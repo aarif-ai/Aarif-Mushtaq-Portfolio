@@ -1,8 +1,8 @@
-{# Journey from content/journey.yaml: past (a timeline), now, next. #}
+{# Journey from content/journey.yaml: past (a timeline) and now. #}
 {% from "partials/macros.html" import section_title with context %}
 
 <section id="journey" class="section section-raised" aria-labelledby="journey-title">
-  <div class="container">
+  <div class="container screen">
     {{ section_title("journey") }}
     <div class="journey">
       <ol class="timeline">
@@ -10,15 +10,9 @@
         <li><p class="timeline-when">{{ item.when }}</p><p class="timeline-what">{{ item.what }}</p></li>
         {% endfor %}
       </ol>
-      <div class="ahead">
-        <div class="ahead-now">
-          <h3>{{ journey.now_label }}</h3>
-          <ul class="plain-list">{% for line in journey.now %}<li>{{ line }}</li>{% endfor %}</ul>
-        </div>
-        <div>
-          <h3>{{ journey.next_label }}</h3>
-          <ul class="plain-list">{% for line in journey.next %}<li>{{ line }}</li>{% endfor %}</ul>
-        </div>
+      <div class="ahead-now">
+        <h3>{{ journey.now_label }}</h3>
+        <ul class="plain-list">{% for line in journey.now %}<li>{{ line }}</li>{% endfor %}</ul>
       </div>
     </div>
   </div>

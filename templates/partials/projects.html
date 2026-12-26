@@ -7,20 +7,18 @@
 {% set hostel = projects["items"][1] %}
 
 <section id="projects" class="section section-raised" aria-labelledby="projects-title">
-  <div class="container">
-    {{ section_title("projects") }}
-
+  <div class="container screen">
     <article class="feature" aria-labelledby="project-{{ project.slug }}">
       <div class="feature-head">
         <div>
+          {{ section_title("projects") }}
           <h3 id="project-{{ project.slug }}" class="project-name" data-vt="{{ project.slug }}"><a href="{{ project.page }}">{{ project.title }}</a></h3>
           <p class="status">{{ project.status }}</p>
         </div>
         <div>
           <p class="lead">{{ project.card }}</p>
-          {{ tags(project.stack) }}
           <ul class="card-links">
-            <li><a href="{{ project.page }}">{{ site.ui.read_case }}</a></li>
+            <li><a class="button button-primary" href="{{ project.page }}">{{ site.ui.read_case }}</a></li>
             {% for link in project.links if link.href %}
             <li><a href="{{ link.href }}">{{ link.label }}</a></li>
             {% endfor %}
@@ -28,17 +26,13 @@
         </div>
       </div>
 
-      <h4 class="tour-title">{{ project.tour_title }}</h4>
+      <h4 class="visually-hidden">{{ project.tour_title }}</h4>
       {% include "partials/tour.html" %}
       <p class="small-note">{{ site.ui.demo_data }}</p>
-
-      <dl class="highlights">
-        {% for item in project.highlights %}
-        <div><dt>{{ item.value }}</dt><dd>{{ item.text }}</dd></div>
-        {% endfor %}
-      </dl>
     </article>
+  </div>
 
+  <div class="container screen">
     <article class="second" aria-labelledby="project-{{ hostel.slug }}">
       <a class="second-shot" href="{{ hostel.page }}" tabindex="-1" aria-hidden="true">{{ window(hostel.cover) }}</a>
       <div>
@@ -48,7 +42,7 @@
         <p>{{ hostel.role }}</p>
         {{ tags(hostel.stack) }}
         <ul class="card-links">
-          <li><a href="{{ hostel.page }}">{{ site.ui.read_case }}</a></li>
+          <li><a class="button button-primary" href="{{ hostel.page }}">{{ site.ui.read_case }}</a></li>
           {% for link in hostel.links if link.href %}
           <li><a href="{{ link.href }}">{{ link.label }}</a></li>
           {% endfor %}

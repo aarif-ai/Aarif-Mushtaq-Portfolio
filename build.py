@@ -79,7 +79,7 @@ FORBIDDEN_FILES: dict[str, str] = {
 }
 
 # Performance budget from CLAUDE.md §6, in kilobytes (uncompressed).
-BUDGET_KB: dict[str, int] = {"CSS": 48, "JS": 30, "Fonts": 150}
+BUDGET_KB: dict[str, int] = {"CSS": 56, "JS": 30, "Fonts": 150}
 FONT_SUFFIXES = {".woff2", ".woff", ".ttf", ".otf"}
 
 
@@ -274,7 +274,7 @@ def write_page(env: Environment, template_name: str, out_name: str,
 
 
 def render_pages(env: Environment, content: dict[str, Any]) -> list[Path]:
-    """Render index.html, one page per project, resume.html and 404.html.
+    """Render index.html, one page per project and per study, resume.html and 404.html.
 
     Also renders css/view-transitions.css, which gives each project title a
     unique transition name (see that template). It is a stylesheet, not a
@@ -293,6 +293,11 @@ def render_pages(env: Environment, content: dict[str, Any]) -> list[Path]:
                                     f"{project['slug']}.html", context))
     else:
         print("  note: templates/case_study.html not created yet - skipped")
+
+    # Research pages: templates/<slug>.html, one hand-laid page per study.
+    for item in content["research"]["items"]:
+        context = {**content, "item": item}
+        pages.append(write_page(env, f"{item['slug']}.html", f"{item['slug']}.html", context))
 
     if (TEMPLATES_DIR / "resume.html").exists():
         pages.append(write_page(env, "resume.html", "resume.html", content))

@@ -9,15 +9,19 @@ semesters:
     courses:
       - "Programming and Problem Solving (C)"
       - "Mathematics I: Calculus"
-      - "Physics: Electromagnetics & Semiconductor Physics"
+      - "Physics: Electromagnetics & Semiconductors"
+      - "Engineering Graphics"
+      - "Biology for Engineers"
       - "Professional Communication"
   - name: "Semester 2"
     result: ""
     courses:
       - "Introduction to Artificial Intelligence"
-      - "Mathematics II: Linear Algebra, Probability, Differential Equations"
+      - "Mathematics II: Linear Algebra & Probability"
       - "Basic Electrical & Electronics Engineering"
+      - "Engineering Chemistry"
       - "Design Thinking"
+      - "Engineering Workshop and IDEA Lab"
   - name: "Semester 3"
     result: ""
     courses:
@@ -26,6 +30,7 @@ semesters:
       - "Statistical Foundations of Data Science"
       - "Discrete Mathematics"
       - "Digital System Design (VHDL)"
+      - "Professional Practice & Digital Skills Lab"
 school_label: "Before university"
 school:
   - name: "Class XII, Science"

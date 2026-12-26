@@ -26,7 +26,7 @@ This is a long-lived site: Aarif updates it every few months (next: March 2027) 
 
 ```
 content/      site.yaml research.yaml projects.yaml skills.yaml education.yaml leadership.yaml journey.yaml resume.yaml
-templates/    base.html  index.html  case_study.html  resume.html  404.html
+templates/    base.html  index.html  case_study.html  agent-diversity.html  rag-review.html  resume.html  404.html
               view-transitions.css  (rendered into dist/css/)
               og.html, resume_pdf.html   (dev-only: drawn into og.jpg and the resume PDF)
               partials/*.html       (incl. macros.html)
@@ -42,9 +42,9 @@ Local run: `python build.py` then `python -m http.server 8000 --directory dist`.
 
 ## 3. Design system: pine and saffron (redesigned 27 Dec 2026)
 - Idea: Kashmir (pine green, saffron) plus Aarif's research (the 56 three-agent teams, drawn as triangles). The row of 56 triangles under the hero is the site's signature.
-- Colour: CSS custom properties in `site.css` §2–3 only. Pine background `#0d1f1a`, raised `#14302a`, saffron accent `#f4b63f`, crocus violet `#b8abff`. `--m0`–`--m5` are the six models and mean nothing else. Dark by default, follows the system, with a light theme. The header and hero are dark in both themes. Text contrast ≥ 4.5:1.
+- Colour: CSS custom properties in `site.css` §2–3 only. Pine background `#0d1f1a`, raised `#14302a`, saffron accent `#f4b63f`, crocus violet `#b8abff`. `--m0`–`--m5` are the six models and mean nothing else. Dark by default, follows the system, with a light theme for the whole page, hero included. Text contrast ≥ 4.5:1.
 - Type: Mona Sans only (one variable file). Wide (`font-stretch` 108–122%) for headings, normal for text, narrow only on the VERITAS posters.
-- Headings say something ("Things I've built"), text is sentence case. No small labels above headings, no numbered sections, no card grids: sections are separated by space, a rule or the raised background.
+- Headings say something ("Things I've built"), text is sentence case. On laptops and desktops every home-page part (`.screen`) fits one window (`site.css` §14 ties the root font size to the window height): check 1280×640 and 1366×650 after a layout change. No small labels above headings, no numbered sections, no card grids: sections are separated by space, a rule or the raised background.
 - The opening photo is a cut-out in front of a saffron circle; never alter the face. Photos and icons come from `scripts/make_icons.py`; the originals stay git-ignored. Screenshots in `static/img/shots/` show demo data only (1440×900).
 
 ## 4. Motion
@@ -59,13 +59,13 @@ Semantic landmarks, `lang="en"`, one `<h1>` per page, ordered headings, skip lin
 
 ## 6. Performance budget (mobile)
 - Lighthouse ≥ 95 in Performance, Accessibility, Best Practices, SEO.
-- JS ≤ 30 KB total (uncompressed), CSS ≤ 48 KB, fonts ≤ 150 KB total, each image ≤ 150 KB `.webp` with `width`/`height`, `loading="lazy"` below the fold. JPEG is allowed only for `og.jpg` (link previews) and PNG only for the favicons/apple-touch icon (`.ico`/`.png`), where `.webp` isn't widely supported.
+- JS ≤ 30 KB total (uncompressed), CSS ≤ 56 KB, fonts ≤ 150 KB total, each image ≤ 150 KB `.webp` with `width`/`height`, `loading="lazy"` below the fold. JPEG is allowed only for `og.jpg` (link previews) and PNG only for the favicons/apple-touch icon (`.ico`/`.png`), where `.webp` isn't widely supported.
 - No layout shift (CLS < 0.05). Scripts loaded with `defer`. The only blocking script allowed is a tiny theme script in `<head>` to avoid a colour flash.
 - Content Security Policy in `netlify.toml` allows only `'self'` — so no inline `<script>` or inline `style=""` attributes; put everything in files.
 
 ## 7. build.py requirements
 - Load every `content/*.yaml`; render with `jinja2.StrictUndefined` (a missing key must crash the build); autoescape on; a small markdown-ish filter for `*italic*` only.
-- Output: `dist/index.html`, `dist/<slug>.html` per project (from `case_study.html`), `dist/404.html`; copy `static/` into `dist/`.
+- Output: `dist/index.html`, `dist/<slug>.html` per project (from `case_study.html`) and per study (`templates/<slug>.html`; design only, no results until the paper is finished and approved), `dist/404.html`; copy `static/` into `dist/`.
 - Fail the build (non-zero exit, clear message) if the rendered HTML contains: the forbidden phrases in §1, the word "TODO", a phone number pattern, or a local link/image/`src` that doesn't exist in `dist/`.
 - Print a short summary: pages built, total size of HTML/CSS/JS/fonts vs the §6 budget.
 - Plain, readable Python with type hints and docstrings — Aarif must be able to explain every function.

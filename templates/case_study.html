@@ -1,121 +1,143 @@
 {#
-  One case-study page per project in content/projects.yaml (build.py passes
-  the project as `project`). Sections appear only when the project has
-  them: Hostel has no Security/Testing, so those are skipped.
-  Screenshots: CampusHub shows its stage-by-stage tour, Hostel its cover
-  and `screenshots`.
+  One full page per project in content/projects.yaml (build.py passes the
+  project as `project`). Parts a project doesn't have (tour, roles, security,
+  testing) are skipped, and so is their link in the "On this page" row.
 #}
 {% extends "base.html" %}
 {% from "partials/macros.html" import tags, window %}
 
 {% set nav_sections = site.nav | map(attribute="id") | list %}
 {% set is_home = false %}
-{% set page_title = project.title ~ " · " ~ site.person.name %}
+{% set page_title = project.title ~ " by " ~ site.person.name %}
 {% set page_description = project.description %}
 {% set page_path = project.page %}
 {% set og_type = "article" %}
 {% set labels = projects.labels %}
-
-{# Build the list of sections once; the table of contents and the page body
-   both use it, so they can never disagree. #}
-{% set sections = ["problem", "role", "screenshots", "architecture", "decisions"]
-   + (["security"] if project.security is defined else [])
-   + (["testing"] if project.testing is defined else []) %}
+{% set sections = ["problem"] + (["tour"] if project.tour is defined else []) + ["features"]
+   + (["roles"] if project.roles is defined else []) + ["architecture", "tables", "decisions"] %}
 
 {% block scripts %}
   {% if project.tour is defined %}<script src="/js/tour.js" defer></script>{% endif %}
 {% endblock %}
 
 {% block content %}
-<article class="case" aria-labelledby="case-title">
-  <header class="case-header">
-    <div class="container">
-      <p class="back-link-wrap"><a class="back-link" href="/#projects">{{ labels.back }}</a></p>
-      <h1 id="case-title" class="case-title" data-vt="{{ project.slug }}">{{ project.title }}</h1>
-      <p class="case-subtitle">{{ project.subtitle }}</p>
-      <p class="status">{{ project.status }}</p>
-      {{ tags(project.stack) }}
-      {% set links = project.links %}
-      {% include "partials/links.html" %}
+<article class="page" aria-labelledby="case-title">
+  <header class="page-header">
+    <div class="container page-top">
+      <div>
+        <a class="back-link" href="/#projects">{{ labels.back }}</a>
+        <h1 id="case-title" class="case-title" data-vt="{{ project.slug }}">{{ project.title }}</h1>
+        <p class="case-subtitle">{{ project.subtitle }}</p>
+        <p class="status">{{ project.status }}</p>
+        {{ tags(project.stack) }}
+        {% set links = project.links %}
+        {% include "partials/links.html" %}
+      </div>
       <div class="case-cover">
         {{ window(project.cover, eager=true) }}
         {% if project.phone is defined %}<img class="phone" src="{{ project.phone.file }}" alt="{{ project.phone.alt }}" width="{{ project.phone.width }}" height="{{ project.phone.height }}" decoding="async">{% endif %}
       </div>
     </div>
+    <nav class="container page-nav" aria-label="{{ labels.toc }}">
+      <ul>{% for key in sections %}<li><a href="#{{ "tour-top" if key == "tour" else key }}">{{ labels[key] }}</a></li>{% endfor %}<li><a href="#reflection">{{ project.reflection_title }}</a></li></ul>
+    </nav>
   </header>
 
-  <div class="container case-layout">
-    <nav class="toc" aria-labelledby="toc-title">
-      <p id="toc-title" class="toc-title">{{ labels.toc }}</p>
-      <ol class="toc-list">
-        {% for key in sections %}
-        <li><a href="#{{ key }}">{{ labels[key] }}</a></li>
-        {% endfor %}
-        <li><a href="#reflection">{{ project.reflection_title }}</a></li>
-      </ol>
-    </nav>
-
-    <div class="case-body">
-      <section id="problem" class="case-section" aria-labelledby="problem-title">
-        <h2 id="problem-title">{{ labels.problem }}</h2>
-        <p>{{ project.problem }}</p>
-      </section>
-
-      <section id="role" class="case-section" aria-labelledby="role-title">
-        <h2 id="role-title">{{ labels.role }}</h2>
-        <p>{{ project.role }}</p>
-      </section>
-
-      <section id="screenshots" class="case-section" aria-labelledby="screenshots-title">
-        <h2 id="screenshots-title">{{ labels.screenshots }}</h2>
-        {% if project.tour is defined %}
-        {% include "partials/tour.html" %}
-        {% endif %}
-        {% for shot in project.screenshots | default([]) %}
-        <figure class="shot">{{ window(shot) }}<figcaption>{{ shot.caption }}</figcaption></figure>
-        {% endfor %}
-        <p class="small-note">{{ site.ui.demo_data }}</p>
-      </section>
-
-      <section id="architecture" class="case-section" aria-labelledby="architecture-title">
-        <h2 id="architecture-title">{{ labels.architecture }}</h2>
-        <p>{{ project.architecture.text }}</p>
-        {# Diagrams appear only once build.py finds the file (Step 8). #}
-        <div class="diagrams">
-          {% for visual in project.architecture.diagrams if visual.exists %}
-          {% include "partials/visual.html" %}
-          {% endfor %}
-        </div>
-      </section>
-
-      <section id="decisions" class="case-section" aria-labelledby="decisions-title">
-        <h2 id="decisions-title">{{ labels.decisions }}</h2>
-        <ul class="decision-list">
-          {% for decision in project.decisions %}
-          <li>
-            <h3 class="decision-title">{{ decision.title }}</h3>
-            <p>{{ decision.body }}</p>
-          </li>
-          {% endfor %}
-        </ul>
-      </section>
-
-      {% for key in sections if key in ["security", "testing"] %}
-      <section id="{{ key }}" class="case-section" aria-labelledby="{{ key }}-title">
-        <h2 id="{{ key }}-title">{{ labels[key] }}</h2>
-        <p>{{ project[key] }}</p>
-      </section>
-      {% endfor %}
-
-      <section id="reflection" class="case-section" aria-labelledby="reflection-title">
-        <h2 id="reflection-title">{{ project.reflection_title }}</h2>
-        <ul class="plain-list">
-          {% for line in project.reflection %}
-          <li>{{ line }}</li>
-          {% endfor %}
-        </ul>
-      </section>
+  <section id="problem" class="section section-raised">
+    <div class="container two-up">
+      <div><h2>{{ labels.problem }}</h2><p class="lead">{{ project.problem }}</p></div>
+      <div>
+        <h2>{{ labels.role }}</h2><p class="lead">{{ project.role }}</p>
+        <dl class="highlights">
+          {% for item in project.highlights %}<div><dt>{{ item.value }}</dt><dd>{{ item.text }}</dd></div>{% endfor %}
+        </dl>
+      </div>
     </div>
-  </div>
+  </section>
+
+  {% if project.tour is defined %}
+  <section class="section" id="tour-top"><div class="container">
+    <h2>{{ labels.tour }}</h2>
+    {% include "partials/tour.html" %}
+  </div></section>
+  {% endif %}
+
+  <section id="features" class="section{{ ' section-raised' if project.tour is defined }}">
+    <div class="container">
+      <h2>{{ labels.features }}</h2>
+      <div class="feature-grid">
+        {% for shot in project.features %}
+        <figure>
+          {{ window(shot) }}
+          <figcaption><h3>{{ shot.title }}</h3><p>{{ shot.text }}</p></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      <p class="small-note">{{ site.ui.demo_data }}</p>
+    </div>
+  </section>
+
+  {% if project.roles is defined %}
+  <section id="roles" class="section">
+    <div class="container">
+      <h2>{{ labels.roles }}</h2>
+      <div class="table-wrap"><table class="grid-table">
+        <thead><tr><td></td>{% for name in project.roles.columns %}<th scope="col">{{ name }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in project.roles.rows %}
+          <tr><th scope="row">{{ row[0] }}</th>{% for value in row[1:] %}<td><span class="{{ 'dot-yes' if value else 'dot-no' }}"><span class="visually-hidden">{{ labels["yes"] if value else labels["no"] }}</span></span></td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+      <p class="small-note">{{ project.roles.note }}</p>
+    </div>
+  </section>
+  {% endif %}
+
+  <section id="architecture" class="section section-raised">
+    <div class="container">
+      <h2>{{ labels.architecture }}</h2>
+      <p class="lead">{{ project.architecture.text }}</p>
+      <div class="diagrams">
+        {% for visual in project.architecture.diagrams if visual.exists %}
+        {% include "partials/visual.html" %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="tables" class="section">
+    <div class="container">
+      <h2>{{ labels.tables }}</h2>
+      <dl class="rules">
+        {% for table in project.tables %}<div><dt><code>{{ table.name }}</code></dt><dd>{{ table.rule }}</dd></div>{% endfor %}
+      </dl>
+    </div>
+  </section>
+
+  <section id="decisions" class="section section-raised">
+    <div class="container">
+      <h2>{{ labels.decisions }}</h2>
+      <ul class="decision-list">
+        {% for decision in project.decisions %}
+        <li><h3 class="decision-title">{{ decision.title }}</h3><p>{{ decision.body }}</p></li>
+        {% endfor %}
+        {% for key in ["security", "testing"] if project[key] is defined %}
+        <li><h3 class="decision-title">{{ labels[key] }}</h3><p>{{ project[key] }}</p></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section id="reflection" class="section">
+    <div class="container two-up">
+      <div>
+        <h2>{{ project.reflection_title }}</h2>
+        <ul class="plain-list">{% for line in project.reflection %}<li>{{ line }}</li>{% endfor %}</ul>
+      </div>
+      {% set other = projects["items"] | rejectattr("slug", "equalto", project.slug) | first %}
+      <a class="next-page" href="{{ other.page }}"><span>{{ labels.next }}</span>{{ other.title }}</a>
+    </div>
+  </section>
 </article>
 {% endblock %}

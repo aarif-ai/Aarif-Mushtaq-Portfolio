@@ -1,0 +1,129 @@
+{#
+  The research study's own page (content/research.yaml: items[0], study_page,
+  teams, vote). It explains the DESIGN of the study. Never add results here
+  without Aarif's and his supervisor's approval (CLAUDE.md §1).
+#}
+{% extends "base.html" %}
+{% from "partials/macros.html" import tags, team, pipeline, bars %}
+{% set nav_sections = site.nav | map(attribute="id") | list %}
+{% set is_home = false %}
+{% set page_title = item.short_title ~ " Research by " ~ site.person.name %}
+{% set page_description = item.description %}
+{% set page_path = item.page %}
+{% set og_type = "article" %}
+{% set page = research.study_page %}
+{% set teams = research.teams %}
+
+{% block scripts %}
+  <script src="/js/vote.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<article class="page" aria-labelledby="case-title">
+  <header class="page-header">
+    <div class="container">
+      <a class="back-link" href="/#research">{{ site.ui.home_research }}</a>
+      <h1 id="case-title" class="case-title" data-vt="{{ item.slug }}">{{ item.short_title }}</h1>
+      <div class="two-up">
+        <p class="lead">{{ item.question }}</p>
+        <div>
+          <p class="status">{{ item.status }}</p>
+          <p class="muted">{{ item.meta }}</p>
+          {{ tags(item.tags) }}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section section-raised"><div class="container">{% include "partials/vote.html" %}</div></section>
+
+  <section class="section">
+    <div class="container">
+      <h2>{{ page.questions_title }}</h2>
+      <ul class="decision-list four">
+        {% for q in page.questions %}<li><h3 class="decision-title">{{ q.title }}</h3><p>{{ q.text }}</p></li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-raised">
+    <div class="container">
+      <h2>{{ page.teams_title }}</h2>
+      <p class="lead">{{ page.teams_text }}</p>
+      <div class="kinds">
+        {% for kind in ["same", "pair", "mixed"] %}
+        {% set group = teams["items"] | selectattr("kind", "equalto", kind) | list %}
+        {% set across = {"same": 3, "pair": 6, "mixed": 5}[kind] %}
+        <figure>
+          <svg viewBox="0 0 {{ across * 32 }} {{ ((group | length + across - 1) // across) * 30 }}" role="img" aria-label="{{ group | length }}: {{ teams.kinds[kind] }}">
+            {% for t in group %}{{ team(t, 4 + (loop.index0 % across) * 32, 4 + (loop.index0 // across) * 30) }}{% endfor %}
+          </svg>
+          <figcaption><strong>{{ group | length }}</strong> {{ teams.kinds[kind] }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      <ul class="legend">
+        {% for model in teams.models %}<li><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="m{{ loop.index0 }}" cx="5" cy="5" r="5"/></svg>{{ model }}</li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-up">
+      <div><h2>{{ page.split_title }}</h2><p>{{ page.split_text }}</p></div>
+      <div class="split">
+        {% for round in page.split_rounds %}
+        <p class="split-name">{{ round }}</p>
+        {% set order = ["choose", "test"] if loop.first else ["test", "choose"] %}
+        <ul>{% for part in order %}<li class="split-{{ part }}"><strong>{{ page["split_" ~ part] }}</strong>{{ page.split_size }}</li>{% endfor %}</ul>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-raised">
+    <div class="container">
+      <h2>{{ page.bench_title }}</h2>
+      <div class="table-wrap"><table class="grid-table text-table">
+        <thead><tr>{% for c in page.bench_columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in page.benchmarks %}<tr><th scope="row">{{ row[0] }}</th>{% for cell in row[1:] %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table></div>
+      <div class="two-up chart-block">
+        <div><h3>{{ page.subjects_title }}</h3><p class="muted">{{ page.subjects_note }}</p></div>
+        {{ bars(page.subjects) }}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>{{ page.pipeline_title }}</h2>
+      {{ pipeline(page.pipeline) }}
+    </div>
+  </section>
+
+  <section class="section section-raised">
+    <div class="container two-up">
+      <div>
+        <h2>{{ page.variety_title }}</h2>
+        <div class="table-wrap"><table class="grid-table text-table">
+          <thead><tr>{% for c in page.variety_columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for row in page.variety %}<tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+      <div>
+        <h2>{{ page.care_title }}</h2>
+        <ul class="plain-list">{% for line in page.care %}<li>{{ line }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-up">
+      <div><h2>{{ page.results_title }}</h2><p class="lead">{{ page.results }}</p></div>
+      {% set other = research["items"][1] %}
+      <a class="next-page" href="{{ other.page }}"><span>{{ projects.labels.next }}</span>{{ other.short_title }}</a>
+    </div>
+  </section>
+</article>
+{% endblock %}

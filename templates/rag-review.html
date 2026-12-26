@@ -1,0 +1,91 @@
+{#
+  The RAG review paper's own page (content/research.yaml: items[1],
+  review_page). Every number is from the paper itself.
+#}
+{% extends "base.html" %}
+{% from "partials/macros.html" import tags, pipeline, bars %}
+{% set nav_sections = site.nav | map(attribute="id") | list %}
+{% set is_home = false %}
+{% set page_title = "RAG review paper by " ~ site.person.name %}
+{% set page_description = item.description %}
+{% set page_path = item.page %}
+{% set og_type = "article" %}
+{% set page = research.review_page %}
+
+{% block content %}
+<article class="page" aria-labelledby="case-title">
+  <header class="page-header">
+    <div class="container">
+      <a class="back-link" href="/#research">{{ site.ui.home_research }}</a>
+      <h1 id="case-title" class="case-title case-title-long" data-vt="{{ item.slug }}">{{ item.short_title }}</h1>
+      <div class="two-up">
+        <div>
+          <p class="lead">{{ item.question }}</p>
+          {% for link in item.links if link.href %}<p><a class="button button-primary" href="{{ link.href }}" target="_blank" rel="noopener">{{ link.label }}</a></p>{% endfor %}
+        </div>
+        <div>
+          <p class="status">{{ item.meta }}</p>
+          <p><cite>{{ item.title }}</cite></p>
+          {{ tags(item.tags) }}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section section-raised">
+    <div class="container">
+      <h2>{{ page.phases_title }}</h2>
+      <p class="lead">{{ page.phases_text }}</p>
+      {% for phase in page.phases %}
+      <div class="phase"><h3>{{ phase.name }}</h3><ol>{% for step in phase.steps %}<li>{{ step }}</li>{% endfor %}</ol></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-up chart-block">
+      <div>
+        <h2>{{ page.domains_title }}</h2><p>{{ page.domains_text }}</p>
+        <h3>{{ research.labels.method }}</h3><p>{{ item.method }}</p>
+      </div>
+      {{ bars(page.domains, "%", page.domains_mark) }}
+    </div>
+  </section>
+
+  <section class="section section-raised">
+    <div class="container">
+      <h2>{{ page.cover_title }}</h2>
+      <p>{{ page.cover_text }}</p>
+      <div class="table-wrap"><table class="grid-table">
+        <thead><tr><td></td>{% for c in page.cover_columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in page.cover %}<tr><th scope="row">{{ row[0] }}</th>{% for v in row[1:] %}<td><span class="cover-{{ v }}">{{ page.cover_words[v] }}</span></td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>{{ item.pipeline_title }}</h2>
+      {{ pipeline(item.pipeline) }}
+    </div>
+  </section>
+
+  <section class="section section-raised">
+    <div class="container">
+      <h2>{{ page.plan_title }}</h2>
+      <p>{{ page.plan_note }}</p>
+      <ol class="decision-list steps">
+        {% for step in page.plan %}<li><h3 class="decision-title">{{ step.title }}</h3><p>{{ step.text }}</p></li>{% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-up">
+      <div><h2>{{ research.labels.limits }}</h2><p class="lead">{{ item.limits }}</p></div>
+      {% set other = research["items"][0] %}
+      <a class="next-page" href="{{ other.page }}"><span>{{ projects.labels.next }}</span>{{ other.short_title }}</a>
+    </div>
+  </section>
+</article>
+{% endblock %}

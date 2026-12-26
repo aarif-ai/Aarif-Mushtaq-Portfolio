@@ -1,5 +1,5 @@
-# Journey: past (oldest first), now, and next. Only dated facts that are true.
-# Update `now` and `next` whenever they change.
+# Journey: past (oldest first) and now. Only dated facts that are true.
+# Update `now` whenever it changes.
 past:
   - when: "2025"
     what: "Started my B.Tech in AI and Data Science."
@@ -17,9 +17,4 @@ now_label: "Now"
 now:
   - "Writing the research paper."
   - "Planning RollSnap with Suhaib."
-next_label: "January to March 2027"
-next:
-  - "Data structures and algorithms in Python, every day."
-  - "A course on RAG and AI agents, and one serious project with them."
-  - "Rebuilding the core parts of my own projects without AI."
-  - "VERITAS starts again in March."
+  - "VERITAS starts again in March 2027."

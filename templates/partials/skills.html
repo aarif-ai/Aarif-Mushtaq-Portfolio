@@ -5,8 +5,9 @@
 {% from "partials/macros.html" import section_title with context %}
 
 <section id="skills" class="section" aria-labelledby="skills-title">
-  <div class="container">
+  <div class="container screen">
     {{ section_title("skills") }}
+    <div class="skill-levels">
     {% for level in [skills.proficient, skills.familiar] %}
     <div class="skill-level">
       <div>
@@ -24,5 +25,6 @@
       </table>
     </div>
     {% endfor %}
+    </div>
   </div>
 </section>

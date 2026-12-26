@@ -23,3 +23,24 @@
 {% macro tags(items) -%}
 <ul class="tags">{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
 {%- endmacro %}
+
+{# A row of stages joined by a line. Each stage lists what happens there. #}
+{% macro pipeline(steps) -%}
+<ol class="pipeline">
+  {% for step in steps %}
+  <li><h4>{{ step.stage }}</h4><ul>{% for line in step.problems %}<li>{{ line }}</li>{% endfor %}</ul></li>
+  {% endfor %}
+</ol>
+{%- endmacro %}
+
+{# Horizontal bar chart from [label, value] rows. The numbers are real text,
+   so it needs no separate table. `mark` is the label of the row to stand out.
+   Bars are SVG because inline style="" is not allowed (netlify.toml). #}
+{% macro bars(rows, unit="", mark="") -%}
+{% set top = rows | map(attribute=1) | max %}
+<dl class="bars">
+  {% for label, value in rows %}
+  <div{% if label == mark %} class="is-marked"{% endif %}><dt>{{ label }}</dt><dd><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="{{ (value / top * 100) | round(2) }}" height="10"/></svg><span>{{ value }}{{ unit }}</span></dd></div>
+  {% endfor %}
+</dl>
+{%- endmacro %}

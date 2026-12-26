@@ -14,8 +14,11 @@ labels:
 
 items:
   - slug: "agent-diversity"
+    page: "/agent-diversity.html"
+    description: "How I tested whether teams of different language models make fewer shared mistakes: 6 models, 56 teams, 4 benchmarks and one GPU. By Aarif Mushtaq."
     title: "Same Model or Mixed Models? Error Correlation in Open-Weight LLM Agent Teams"
     meta: "Faculty-supervised B.Tech research, Oct 2026 – present"
+    short_title: "Same model or mixed models?"
     status: "Experiments finished, paper in writing"
     status_kind: "ongoing"
     tags: ["Python", "vLLM", "pytest", "LLM evaluation"]
@@ -35,6 +38,9 @@ items:
         href: ""
 
   - slug: "rag-review"
+    page: "/rag-review.html"
+    description: "A review of retrieval-augmented generation for real educational documents: what three core papers cover, what they miss and six open challenges."
+    short_title: "Can RAG answer questions from real university documents?"
     title: "A Concentrated Review on Retrieval-Augmented Generation: Towards Reliable Question Answering over Real-World Educational Documents"
     meta: "Course research paper, 2026. Defended in a viva."
     status: "Finished"
@@ -102,3 +108,133 @@ vote:
   legend_right: "right"
   legend_wrong: "wrong"
   note: "A made-up example to explain the idea. These are not results from my study."
+
+# The full page of the agent-diversity study: design only, never results.
+study_page:
+  questions_title: "Four questions"
+  questions:
+    - title: "Does mixing help?"
+      text: "With the same number of answers per question, do teams of different models beat teams made from one model?"
+    - title: "Do they fail together?"
+      text: "How often do two agents miss the same question, and does that explain how well a team does?"
+    - title: "How much testing is enough?"
+      text: "How many labelled questions do you need before you can pick a good team?"
+    - title: "What kind of variety is cheapest?"
+      text: "On one GPU, is it better to vary the model, the prompt, the temperature or the precision?"
+  teams_title: "Every possible team"
+  teams_text: "Three agents, six models, repeats allowed. That gives exactly 56 teams of three kinds."
+  split_title: "Choosing a team and testing it are kept apart"
+  split_text: "Picking the best team and then scoring it on the same questions would flatter it. So each benchmark's 500 questions are cut into two fixed halves. A team is chosen on one half and measured on the other. Then the halves swap, and the two results are averaged."
+  split_rounds: ["Round 1", "Round 2"]
+  split_choose: "Choose the team"
+  split_test: "Test the team"
+  split_size: "250 questions"
+  bench_title: "Four kinds of questions"
+  bench_columns: ["Benchmark", "What it asks", "Answer", "Questions to draw from", "Used"]
+  benchmarks:
+    - ["GSM8K", "School maths word problems", "A number", "1,319", "500"]
+    - ["ARC-Challenge", "Hard school science", "Multiple choice", "1,172", "500"]
+    - ["MMLU-Pro", "Knowledge and reasoning in 14 subjects", "Multiple choice, up to 10 options", "12,032", "500"]
+    - ["StrategyQA", "Questions with hidden steps", "Yes or no", "2,289", "500"]
+  subjects_title: "The 500 MMLU-Pro questions, by subject"
+  subjects_note: "Drawn in proportion to the size of each subject, so no subject is over-represented."
+  subjects:
+    - ["Maths", 56]
+    - ["Physics", 54]
+    - ["Chemistry", 47]
+    - ["Law", 46]
+    - ["Engineering", 40]
+    - ["Other", 38]
+    - ["Economics", 35]
+    - ["Health", 34]
+    - ["Business", 33]
+    - ["Psychology", 33]
+    - ["Biology", 30]
+    - ["Philosophy", 21]
+    - ["Computer science", 17]
+    - ["History", 16]
+  pipeline_title: "From question to team score"
+  pipeline:
+    - stage: "Frozen questions"
+      problems: ["500 IDs per benchmark, with SHA-256 checksums"]
+    - stage: "Fixed prompts"
+      problems: ["Versioned, so every run can be traced"]
+    - stage: "Six models"
+      problems: ["vLLM in batches on one NVIDIA A30 (24 GB)", "Exact model versions pinned"]
+    - stage: "Answer parser"
+      problems: ["Finds the final answer in the text", "Checked by hand and with pytest"]
+    - stage: "Scorer"
+      problems: ["Right, wrong or unparsed"]
+    - stage: "Team vote"
+      problems: ["Three answers in, the most common one out"]
+  variety_title: "Four ways to make a team different"
+  variety_columns: ["What changes", "What stays the same"]
+  variety:
+    - ["The model: three different ones", "Prompt, temperature, precision"]
+    - ["The prompt: three wordings", "Model, temperature, precision"]
+    - ["The temperature: more random sampling", "Model, prompt, precision"]
+    - ["The precision: full, 8-bit and 4-bit", "Model, prompt, temperature"]
+  care_title: "How I kept it honest"
+  care:
+    - "The analysis plan was written and committed before any main-run answer existed."
+    - "Question IDs, prompts and model versions are frozen."
+    - "Every choice is in a decision log and every run in a run log."
+    - "Newly written maths problems check that models aren't just remembering GSM8K."
+  results_title: "Results"
+  results: "The experiments are finished and I'm writing the paper with my supervisor. The results and the code will go here once it's ready."
+
+# The full page of the RAG review. Numbers are from the paper (Fig. 5, Table 5).
+review_page:
+  phases_title: "How RAG works"
+  phases_text: "Instead of answering from memory, the model first looks things up."
+  phases:
+    - name: "Once, in advance"
+      steps: ["Documents", "Chunks", "Vectors", "Index"]
+    - name: "For every question"
+      steps: ["Question", "Retriever finds chunks", "Generator reads them", "Answer"]
+  domains_title: "Education is a small corner of RAG research"
+  domains_text: "Share of the 128 studies in Brown et al. (2025), by domain. Education is 3.12%, which is four studies."
+  domains_mark: "Education"
+  domains:
+    - ["Knowledge-intensive", 27.34]
+    - ["Open-domain QA", 15.62]
+    - ["Software engineering", 10.16]
+    - ["Medical", 8.59]
+    - ["Evaluation", 7.03]
+    - ["Other", 7.03]
+    - ["Multimodal", 4.69]
+    - ["Conversational AI", 4.69]
+    - ["Security", 3.91]
+    - ["Biomedical", 3.91]
+    - ["Education", 3.12]
+    - ["Information extraction", 2.34]
+    - ["Finance", 1.56]
+  cover_title: "What the three core papers cover"
+  cover_text: "Nine things that matter for educational documents. The ratings are my own reading."
+  cover_columns: ["Lewis et al., 2020", "Fan et al., 2024", "Brown et al., 2025"]
+  cover:                     # 2 covered, 1 briefly, 0 not covered
+    - ["Questions over clean text", 2, 2, 2]
+    - ["Document structure and chunking", 0, 1, 2]
+    - ["Reading PDFs well", 0, 1, 1]
+    - ["Tables", 0, 1, 1]
+    - ["Education as a domain", 0, 0, 1]
+    - ["Documents that change", 1, 1, 1]
+    - ["Refusing when there's no answer", 1, 1, 1]
+    - ["Small or local models", 1, 1, 1]
+    - ["Testing on educational documents", 0, 0, 0]
+  cover_words: ["Not covered", "Briefly", "Covered"]
+  plan_title: "The study I proposed"
+  plan_note: "A proposal. It hasn't been carried out."
+  plan:
+    - title: "Test set"
+      text: "Public syllabi and rules, with questions answered by text, by a table, or by nothing at all."
+    - title: "Parsing and chunking"
+      text: "Fixed-length chunks against chunks that follow the document."
+    - title: "Retrieval"
+      text: "Sparse, dense and hybrid."
+    - title: "Models"
+      text: "Small open models that run locally, next to a commercial one."
+    - title: "Evaluation"
+      text: "Each stage measured by itself."
+    - title: "Reporting"
+      text: "Accuracy together with speed and cost."

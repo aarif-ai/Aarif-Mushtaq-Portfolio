@@ -1,0 +1,33 @@
+{# The vote explainer (js/vote.js). Used on the home page and the study page. #}
+{% set vote = research.vote %}
+    {# Vote explainer. 48 questions; each agent misses 12.
+       Question q sits at column (q * 19) % 48, which scatters the mistakes. #}
+    <div class="vote" id="vote" data-shared="{{ vote.start }}" data-result="{{ vote.result }}"
+         data-zero="{{ vote.zero }}" data-some="{{ vote.some }}" data-full="{{ vote.full }}">
+      <div class="vote-text">
+        <h3>{{ vote.title }}</h3>
+        <p>{{ vote.intro }}</p>
+        <div class="vote-control" hidden>
+          <label for="vote-slider">{{ vote.slider }}</label>
+          <output class="vote-shared" for="vote-slider">{{ vote.start }}</output>
+          <input id="vote-slider" type="range" min="0" max="12" step="1" value="{{ vote.start }}">
+        </div>
+      </div>
+      <div class="vote-board">
+        {% for agent in vote.agents %}
+        <div class="vote-row">
+          <span class="vote-name">{{ agent }}</span>
+          <span class="cells" aria-hidden="true">{% for column in range(48) %}<i></i>{% endfor %}</span>
+        </div>
+        {% endfor %}
+        <div class="vote-row vote-team">
+          <span class="vote-name">{{ vote.team }}</span>
+          <span class="cells" aria-hidden="true">{% for column in range(48) %}<i></i>{% endfor %}</span>
+        </div>
+        <p class="vote-key" aria-hidden="true"><i></i> {{ vote.legend_right }} <i class="wrong"></i> {{ vote.legend_wrong }}</p>
+        <p class="vote-result" aria-live="polite"><strong>{{ vote.result | replace("{right}", 48 - vote.start) }}</strong> <span>{{ vote.some }}</span></p>
+        <p class="vote-one">{{ vote.one }}</p>
+        <p class="small-note">{{ vote.note }}</p>
+      </div>
+    </div>
+
