@@ -124,13 +124,13 @@ about:
   blocks:
     - heading: "How I work"
       items:
-        - "I pin model versions and freeze question sets, so a run can be repeated."
-        - "I keep a decision log and a run log for my research."
-        - "I write tests and run them on every push (CampusHub)."
+        - "Once I pick a target, I give it everything: research started on 10 October, experiments finished by December."
+        - "I learn fast and settle into new teams quickly."
+        - "I test my work and keep a log of it."
     - heading: "Outside code"
       items:
+        - "I like to lead. We founded VERITAS on 1 September and held our first debate ten days later."
         - "I wrote a novella, *From Innocence to Ashes*."
-        - "I founded the VERITAS Language Club."
 
 # Contact: the links reuse link_labels, links.* and person.email.
 contact:

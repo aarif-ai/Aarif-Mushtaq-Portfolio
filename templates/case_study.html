@@ -65,15 +65,24 @@
   <section id="features" class="section{{ ' section-raised' if project.tour is defined }}">
     <div class="container">
       <h2>{{ labels.features }}</h2>
+      {% for group in project.feature_groups | default([{"shots": project.features | default([])}]) %}
+      {% if group.title is defined %}<div class="group-head"><h3>{{ group.title }}</h3><p>{{ group.text }}</p></div>{% endif %}
       <div class="feature-grid">
-        {% for shot in project.features %}
+        {% for shot in group.shots %}
         <figure>
           {{ window(shot) }}
-          <figcaption><h3>{{ shot.title }}</h3><p>{{ shot.text }}</p></figcaption>
+          <figcaption>{% set level = "h4" if group.title is defined else "h3" %}<{{ level }}>{{ shot.title }}</{{ level }}><p>{{ shot.text }}</p></figcaption>
         </figure>
         {% endfor %}
       </div>
+      {% endfor %}
       <p class="small-note">{{ site.ui.demo_data }}</p>
+      {% if project.also is defined %}
+      <h3 class="also-title">{{ labels.also }}</h3>
+      <dl class="rules also">
+        {% for item in project.also %}<div><dt>{{ item.title }}</dt><dd>{{ item.text }}</dd></div>{% endfor %}
+      </dl>
+      {% endif %}
     </div>
   </section>
 

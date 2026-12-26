@@ -1,7 +1,7 @@
 # The resume: used by resume.html and by scripts/make_resume_pdf.py (the PDF).
-# No phone number here (site rule). v1.1 only corrects facts that changed after v1:
-# research status and start month, Granite in place of Mistral, CampusHub now public.
-version: "v1.1, December 2026"
+# No phone number here (site rule). v1.2 adds CampusHub features that v1.1 left out
+# (complaint desk, live tracking, change requests) and the VERITAS ten-day start.
+version: "v1.2, December 2026"
 name: "Aarif Mushtaq"
 contact:
   location: "Kashmir, India"
@@ -45,9 +45,10 @@ projects:
     stack: "Python, Flask, SQLAlchemy, PostgreSQL, pytest, GitHub Actions"
     link: "https://github.com/aarif-ai/CampusHub"
     bullets:
-      - "Designed and built a Flask web application that manages the complete event lifecycle (draft, submission, department approval, publishing, attendance, certificates) for 4 user roles, with role-based access control, CSRF protection, password hashing and login throttling."
-      - "Added QR-code attendance using signed tokens and a database UNIQUE constraint that blocks duplicate check-ins during simultaneous scans; generated PDF certificates (ReportLab) with QR-based public verification."
-      - "Structured the code into Flask routes, 25 service modules and SQLAlchemy models; tested it with 350+ pytest tests in a GitHub Actions CI pipeline (Ruff + pytest) and managed schema changes with 11 Alembic migrations."
+      - "Designed and built a Flask web application that runs a campus event from proposal to certificate for 4 user roles: department approval, registration, volunteering, live session tracking, feedback and approved changes to live events."
+      - "Built a student query and complaint desk with threaded replies, 48-hour overdue tracking and department moderation; added role-based access control, CSRF protection, password hashing, login throttling and an audit log."
+      - "Added entry and exit QR attendance with signed tokens and a database constraint that blocks duplicate check-ins; issued PDF certificates (ReportLab) with public QR verification."
+      - "Organised the code into 25 service modules, tested it with 350+ pytest tests in GitHub Actions CI and managed schema changes with 11 Alembic migrations."
   - title: "Hostel Management System"
     stack: "Python, Flask, SQLite, Bootstrap, JavaScript"
     link: "https://github.com/aarif-ai/Hostel-Management-System"
@@ -65,4 +66,4 @@ leadership:
     when: "Sep 2026"
     bullets:
       - "Started a language club with two fellow students, supported by the Campus Director and a faculty advisor; organised 2 events with 100+ participants each, including the inaugural debate “VERITAS: The First Voice”, judged by department coordinators."
-      - "Planned each event: schedules, debate rules, judging sheets, official letters and certificates."
+      - "Led the club from founding to its first event in 10 days; planned schedules, debate rules, judging sheets, official letters and certificates."

@@ -896,7 +896,12 @@ input[type="range"] {
 .feature-grid { display: grid; gap: var(--space-6) var(--space-6); }
 .feature-grid figure, .kinds figure { margin: 0; }
 .feature-grid figcaption { margin-top: 1rem; }
-.feature-grid h3 { margin-bottom: 0.35rem; }
+.feature-grid h3, .feature-grid h4 { margin: 0 0 0.35rem; font-size: 1.25rem; }
+.group-head { margin-block: var(--space-8) 1.5rem; }
+h2 + .group-head { margin-top: 0; }
+.page .group-head h3, .page .also-title { margin-bottom: 0.35rem; font-size: var(--step-2); }
+.group-head p { margin: 0; color: var(--muted); }
+.page .also-title { margin-block: var(--space-8) 1rem; }
 .feature-grid p { margin: 0; color: var(--muted); }
 
 .table-wrap { position: relative; overflow-x: auto; }
