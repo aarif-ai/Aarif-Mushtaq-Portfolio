@@ -1,5 +1,6 @@
 {# All 56 teams with filter buttons (js/teams.js). Used on the study page.
-   Needs `teams` and the `team` macro. The buttons stay hidden without JavaScript. #}
+   Needs `teams` and the `team` macro. The buttons stay hidden without JavaScript;
+   then a plain colour key is shown instead (site.css, .legend). #}
 <div class="teams" id="teams" data-count="{{ teams.count }}">
   <div class="teams-text">
     <h3>{{ teams.title }}</h3>
@@ -17,6 +18,9 @@
       </div>
       <p class="teams-count" aria-live="polite">{{ teams.count | replace("{n}", teams.expected) }}</p>
     </div>
+    <ul class="legend">
+      {% for model in teams.models %}<li><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="m{{ loop.index0 }}" cx="5" cy="5" r="5"/></svg>{{ model }}</li>{% endfor %}
+    </ul>
   </div>
   <svg class="teams-grid" viewBox="0 0 304 238" role="img" aria-label="{{ teams.alt }}">
     {% for item in teams["items"] %}

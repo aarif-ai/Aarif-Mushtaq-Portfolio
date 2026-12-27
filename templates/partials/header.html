@@ -21,7 +21,7 @@
       </svg>
       <span class="visually-hidden">{{ site.ui.menu }}</span>
     </button>
-    <nav id="site-nav" class="site-nav">
+    <nav id="site-nav" class="site-nav" aria-label="{{ site.ui.menu }}">
       <ul class="nav-list">
         {% for item in nav_links %}
         <li><a href="{{ '' if is_home else '/' }}#{{ item.id }}">{{ item.label }}</a></li>

@@ -18,6 +18,8 @@
 
 {% block scripts %}
   {% if project.tour is defined %}<script src="/js/tour.js" defer></script>{% endif %}
+  {% if project.also is defined %}<script src="/js/fold.js" defer></script>{% endif %}
+  {% if project.roles is defined %}<script src="/js/tables.js" defer></script>{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -78,10 +80,13 @@
       {% endfor %}
       <p class="small-note">{{ site.ui.demo_data }}</p>
       {% if project.also is defined %}
-      <h3 class="also-title">{{ labels.also }}</h3>
-      <dl class="rules also">
-        {% for item in project.also %}<div><dt>{{ item.title }}</dt><dd>{{ item.text }}</dd></div>{% endfor %}
-      </dl>
+      {# Open in the HTML; js/fold.js closes it on phones #}
+      <details class="fold also" open data-phone-closed>
+        <summary><h3>{{ labels.also }}</h3></summary>
+        <dl class="rules">
+          {% for item in project.also %}<div><dt>{{ item.title }}</dt><dd>{{ item.text }}</dd></div>{% endfor %}
+        </dl>
+      </details>
       {% endif %}
     </div>
   </section>
@@ -90,7 +95,16 @@
   <section id="roles" class="section">
     <div class="container">
       <h2 id="roles-title">{{ labels.roles }}</h2>
-      <div class="table-wrap" role="region" aria-labelledby="roles-title" tabindex="0"><table class="grid-table">
+      {# The same rows twice: a list for phones, a table from 40rem up.
+         CSS shows one of them (display: none also hides it from screen readers). #}
+      <dl class="role-list">
+        {% for row in project.roles.rows %}
+        {% set names = [] %}
+        {% for name in project.roles.columns %}{% if row[loop.index] %}{% set _ = names.append(name) %}{% endif %}{% endfor %}
+        <div><dt>{{ row[0] }}</dt><dd>{{ names | join(", ") }}</dd></div>
+        {% endfor %}
+      </dl>
+      <div class="table-wrap role-table" role="region" aria-labelledby="roles-title" tabindex="0"><table class="grid-table">
         <thead><tr><td></td>{% for name in project.roles.columns %}<th scope="col">{{ name }}</th>{% endfor %}</tr></thead>
         <tbody>
           {% for row in project.roles.rows %}
@@ -104,10 +118,14 @@
   {% endif %}
 
   <section id="architecture" class="section section-raised">
-    <div class="container">
-      <h2>{{ labels.architecture }}</h2>
-      <p class="lead">{{ project.architecture.text }}</p>
-      <div class="diagrams">
+    {# One diagram stands beside the text; two go side by side under it. #}
+    {% set single = project.architecture.diagrams | length == 1 %}
+    <div class="container{{ ' two-up' if single }}">
+      <div>
+        <h2>{{ labels.architecture }}</h2>
+        <p class="lead">{{ project.architecture.text }}</p>
+      </div>
+      <div class="{{ 'diagram-alone' if single else 'diagrams' }}">
         {% for visual in project.architecture.diagrams if visual.exists %}
         {% include "partials/visual.html" %}
         {% endfor %}

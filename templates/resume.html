@@ -81,7 +81,7 @@
       {% for item in resume.projects %}
       {% set case = projects["items"] | selectattr("title", "in", item.title) | first %}
       <div class="r-item">
-        <div class="r-row">
+        <div class="r-row r-row-link">
           <h3 class="r-title">
             {% if case is defined and case.has_page %}<a href="{{ case.page }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
           </h3>

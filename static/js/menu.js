@@ -1,6 +1,6 @@
 /* Mobile "Menu" button for the header links (below 64rem; CSS decides).
-   - Adds .has-menu to the header: only then does CSS hide the links behind
-     the button. Without JavaScript the links simply stay visible.
+   - theme-init.js adds .has-menu to <html>: only then does CSS hide the links
+     behind the button. Without JavaScript the links simply stay visible.
    - aria-expanded tells screen readers whether the panel is open.
    - Closes when a link is chosen, and on Escape (focus returns to the button). */
 (function () {
@@ -13,8 +13,6 @@
     header.classList.toggle("menu-open", open);
     button.setAttribute("aria-expanded", String(open));
   }
-
-  header.classList.add("has-menu");
 
   button.addEventListener("click", function () {
     setOpen(button.getAttribute("aria-expanded") !== "true");

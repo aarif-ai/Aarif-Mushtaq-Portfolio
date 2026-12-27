@@ -5,7 +5,7 @@ A polished, animated, fast static site generated with Python. Hosted on Netlify.
 This is a long-lived site: Aarif updates it every few months (next: March 2027) by editing YAML only.
 
 ## 1. Content rules (highest priority — never break these)
-- `content/*.yaml` is the ONLY source of text. Templates render it verbatim. Never rephrase, add adjectives, add claims or "improve" copy in templates.
+- `content/*.yaml` is the ONLY source of text. Templates render it verbatim (only straight quotes become curly, `curl_quotes()` in `build.py`). Never rephrase, add adjectives, add claims or "improve" copy in templates.
 - If a page needs text that isn't in the YAML, STOP and ask Aarif. Never invent metrics, users, results, dates, testimonials, logos or skills.
 - Empty lists (`screenshots: []`, `photos: []`) and `TODO` comments mean "not available yet" → render nothing, never a placeholder.
 - Forbidden on the site, always:
@@ -42,17 +42,17 @@ Local run: `python build.py` then `python -m http.server 8000 --directory dist`.
 
 ## 3. Design system: pine and saffron (redesigned 27 Dec 2026)
 - Idea: Kashmir (pine green, saffron) plus Aarif's research (the 56 three-agent teams, drawn as triangles). The row of 56 triangles under the hero is the site's signature.
-- Colour: CSS custom properties in `site.css` §2–3 only. Pine background `#0d1f1a`, raised `#14302a`, saffron accent `#f4b63f`, crocus violet `#b8abff`. `--m0`–`--m5` are the six models and mean nothing else. Dark by default, follows the system, with a light theme for the whole page, hero included. Text contrast ≥ 4.5:1.
+- Colour: CSS custom properties in `site.css` §2–3 only. Pine background `#0d1f1a`, raised `#14302a`, saffron accent `#f4b63f`, crocus violet `#b8abff`. `--m0`–`--m5` are the six models and mean nothing else. Dark by default, follows the system, with a light theme for the whole page, hero included. Text contrast ≥ 4.5:1. Solid saffron only for: the sun, main buttons, the team's vote result, Contact, the one marked bar in a chart and the 404 number. Lines, dots and table marks use text or border colours.
 - Type: Mona Sans only (one variable file). Wide (`font-stretch` 108–122%) for headings, normal for text, narrow only on the VERITAS posters.
-- Headings say something ("Things I've built"), text is sentence case. On laptops and desktops only three home-page parts fill and fit one window: the hero, the vote demo and CampusHub (`.screen`, `site.css` §14). Every other part is as tall as its content. Check 1280×640 and 1366×650 after a layout change. No small labels above headings, no numbered sections, no card grids: sections are separated by space, a rule or the raised background.
+- Headings say something ("Things I've built"), text is sentence case. On laptops and desktops the hero and the vote demo fill one window, and CampusHub fits in one (`.screen`, `site.css` §14). On phones "Who can do what" is a list, and a table that scrolls fades at its cut edge (`tables.js`). Every other part is as tall as its content. Check 1280×640 and 1366×650 after a layout change. No small labels above headings, no numbered sections, no card grids: sections are separated by space, a rule or the raised background.
 - The opening photo is a cut-out in front of a saffron circle; never alter the face. Photos and icons come from `scripts/make_icons.py`; the originals stay git-ignored. Screenshots in `static/img/shots/` show demo data only (1440×900).
 
 ## 4. Motion
-1. **Opening, once:** sun and photo rise, name rises, the 56-team border is revealed left to right.
-2. **Answers to the visitor:** vote slider (`vote.js`), team filter (`teams.js`), CampusHub tour tabs (`tour.js`), `<details>`, theme toggle, mobile menu.
+1. **Opening, once:** sun and photo rise, name rises, the 56-team border is revealed left to right. Everything ends within 1 second, delays included, and the hero buttons are fully visible within 0.6 seconds.
+2. **Answers to the visitor:** vote slider (`vote.js`), team filter (`teams.js`), CampusHub tour tabs (`tour.js`), `<details>` (`fold.js` closes "Also in the app" on phones), theme toggle, mobile menu.
 3. **Diagram draw-in** and the header turning solid use CSS scroll timelines.
 4. **Page transitions** between home and case studies (View Transitions).
-Rules: 150–600 ms (the opening may take longer), nothing loops, no fade-in on every section, no scroll-jacking, no custom cursor. All of it is off under `prefers-reduced-motion`, and the page is complete without JavaScript.
+Rules: 150–600 ms (single parts of the opening up to 850 ms), nothing loops, no fade-in on every section, no scroll-jacking, no custom cursor. All of it is off under `prefers-reduced-motion`, and the page is complete without JavaScript.
 
 ## 5. Accessibility (WCAG 2.1 AA)
 Semantic landmarks, `lang="en"`, one `<h1>` per page, ordered headings, skip link, visible focus styles (`:focus-visible`), full keyboard use, theme toggle is a `<button>` with `aria-pressed`, meaningful `alt` text from YAML, link text says where it goes, no information by colour alone.

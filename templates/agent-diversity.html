@@ -17,6 +17,7 @@
 {% block scripts %}
   <script src="/js/vote.js" defer></script>
   <script src="/js/teams.js" defer></script>
+  <script src="/js/tables.js" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -51,21 +52,11 @@
     <div class="container">
       <h2>{{ page.teams_title }}</h2>
       <p class="lead">{{ page.teams_text }}</p>
-      <div class="kinds">
+      <dl class="highlights kinds">
         {% for kind in ["same", "pair", "mixed"] %}
-        {% set group = teams["items"] | selectattr("kind", "equalto", kind) | list %}
-        {% set across = {"same": 3, "pair": 6, "mixed": 5}[kind] %}
-        <figure>
-          <svg viewBox="0 0 {{ across * 32 }} {{ ((group | length + across - 1) // across) * 30 }}" role="img" aria-label="{{ group | length }}: {{ teams.kinds[kind] }}">
-            {% for t in group %}{{ team(t, 4 + (loop.index0 % across) * 32, 4 + (loop.index0 // across) * 30) }}{% endfor %}
-          </svg>
-          <figcaption><strong>{{ group | length }}</strong> {{ teams.kinds[kind] }}</figcaption>
-        </figure>
+        <div><dt>{{ teams["items"] | selectattr("kind", "equalto", kind) | list | length }}</dt><dd>{{ teams.kinds[kind] }}</dd></div>
         {% endfor %}
-      </div>
-      <ul class="legend">
-        {% for model in teams.models %}<li><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="m{{ loop.index0 }}" cx="5" cy="5" r="5"/></svg>{{ model }}</li>{% endfor %}
-      </ul>
+      </dl>
 
       {% include "partials/teams.html" %}
     </div>
@@ -87,7 +78,7 @@
   <section class="section section-raised">
     <div class="container">
       <h2 id="bench-title">{{ page.bench_title }}</h2>
-      <div class="table-wrap" role="region" aria-labelledby="bench-title" tabindex="0"><table class="grid-table text-table">
+      <div class="table-wrap" role="region" aria-labelledby="bench-title" tabindex="0"><table class="grid-table text-table wide-table">
         <thead><tr>{% for c in page.bench_columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
         <tbody>{% for row in page.benchmarks %}<tr><th scope="row">{{ row[0] }}</th>{% for cell in row[1:] %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
       </table></div>

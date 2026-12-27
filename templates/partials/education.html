@@ -12,7 +12,7 @@
       <div><dt>{{ semester.name }}: {{ semester.result }}</dt></div>
       {% endfor %}
     </dl>
-    <details class="courses">
+    <details class="fold courses">
       <summary>{{ site.ui.show_courses }}</summary>
       <div class="semesters">
       {% for semester in education.semesters %}

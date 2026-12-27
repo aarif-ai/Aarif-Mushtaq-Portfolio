@@ -17,9 +17,14 @@
     return systemLight.matches ? "light" : "dark";
   }
 
-  /* Keep the button's on/off state in line with the theme on screen. */
+  /* Keep the button's on/off state, and the colour a phone browser gives its
+     own bar, in line with the theme on screen. */
   function updateButton() {
     button.setAttribute("aria-pressed", String(currentTheme() === "light"));
+    var background = getComputedStyle(root).getPropertyValue("--bg").trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+      meta.content = background;
+    });
   }
 
   function saveChoice(theme) {
