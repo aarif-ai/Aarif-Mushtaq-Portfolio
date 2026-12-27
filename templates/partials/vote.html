@@ -1,11 +1,14 @@
 {# The vote explainer (js/vote.js). Used on the home page and the study page. #}
 {% set vote = research.vote %}
+{# On the home page it sits under the section's h2; on the study page it is a
+   section of its own, right after the h1, so its heading is the h2. #}
+{% set vote_level = "h3" if is_home else "h2" %}
     {# Vote explainer. 48 questions; each agent misses 12.
        Question q sits at column (q * 19) % 48, which scatters the mistakes. #}
     <div class="vote" id="vote" data-shared="{{ vote.start }}" data-result="{{ vote.result }}"
          data-zero="{{ vote.zero }}" data-some="{{ vote.some }}" data-full="{{ vote.full }}">
       <div class="vote-text">
-        <h3>{{ vote.title }}</h3>
+        <{{ vote_level }} class="vote-title">{{ vote.title }}</{{ vote_level }}>
         <p>{{ vote.intro }}</p>
         <div class="vote-control" hidden>
           <label for="vote-slider">{{ vote.slider }}</label>

@@ -47,6 +47,8 @@ items:
     status_kind: "complete"
     tags: ["RAG", "Literature review", "LLMs"]
     question: "How ready is RAG for answering questions over real educational documents? Syllabi, handouts and regulations are PDFs with tables and layout, and they change every year. Most RAG research was tested on clean Wikipedia text."
+    # Short text for the home page.
+    card: "RAG lets a language model look things up before it answers. Most RAG research was tested on clean Wikipedia text, but syllabi and regulations are PDFs with tables, and they change every year. I read three core papers in full and compared them on nine things that matter for these documents."
     method: "A narrative review of three core papers read in full: the original RAG paper (Lewis et al., 2020), a survey of retrieval-augmented LLMs (Fan et al., KDD 2024) and a systematic review of 128 RAG studies (Brown et al., 2025). I compared them on nine aspects that matter for educational documents."
     findings:
       - "Document structure and tables get only brief treatment."
@@ -81,7 +83,7 @@ teams:
   expected: 56
   models: ["Qwen2.5-7B", "Qwen3-8B", "Llama-3.1-8B", "Gemma-2-9B", "Granite-3.1-8B", "OLMo-2-7B"]
   title: "All 56 teams"
-  intro: "Six open models, three seats per team, repeats allowed. Pick a model to see the teams it plays in."
+  intro: "Pick a model to see the teams it plays in."
   alt: "Grid of all 56 three-agent teams. Each team is a triangle of three dots, one colour per model."
   kinds:
     all: "All"

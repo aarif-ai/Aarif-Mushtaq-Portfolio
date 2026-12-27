@@ -2,7 +2,7 @@
 {% from "partials/macros.html" import team %}
 
 {# Section ids on this page that the header may link to. #}
-{% set nav_sections = ["research", "projects", "skills", "education", "leadership", "journey", "about", "contact"] %}
+{% set nav_sections = ["research", "projects", "skills", "about", "contact"] %}
 {% set is_home = true %}
 {% set page_title = site.person.name ~ ": " ~ site.hero.tagline %}
 {% set page_description = site.seo.home %}
@@ -10,7 +10,6 @@
 
 {% block scripts %}
   <script src="/js/vote.js" defer></script>
-  <script src="/js/teams.js" defer></script>
   <script src="/js/tour.js" defer></script>
   <script src="/js/nav-active.js" defer></script>
 {% endblock %}
@@ -31,11 +30,11 @@
     </h1>
     <p class="hero-positioning">{{ site.hero.positioning }}</p>
     <p class="hero-availability">{{ site.hero.availability }}</p>
-    <ul class="button-row">
+    <ul class="hero-actions">
       <li><a class="button button-primary" href="{{ site.links.resume }}">{{ site.link_labels.resume }}</a></li>
-      <li><a class="button" href="{{ site.links.github }}">{{ site.link_labels.github }}</a></li>
-      <li><a class="button" href="{{ site.links.linkedin }}">{{ site.link_labels.linkedin }}</a></li>
       <li><a class="button" href="{{ site.links.email }}">{{ site.link_labels.email }}</a></li>
+      <li class="hero-link"><a href="{{ site.links.github }}">{{ site.link_labels.github }}</a></li>
+      <li class="hero-link"><a href="{{ site.links.linkedin }}">{{ site.link_labels.linkedin }}</a></li>
     </ul>
   </div>
 
@@ -46,16 +45,13 @@
       {{ team(item, loop.index0 * 24, 0) }}
       {% endfor %}
     </svg>
-    <p class="container strip-note">{{ site.hero.strip_note }} <a href="#teams">{{ site.hero.strip_link }}</a></p>
+    <p class="container strip-note">{{ site.hero.strip_note }} <a href="{{ research["items"][0].page }}#teams">{{ site.hero.strip_link }}</a></p>
   </div>
 </section>
 
 {% include "partials/research.html" %}
 {% include "partials/projects.html" %}
 {% include "partials/skills.html" %}
-{% include "partials/education.html" %}
-{% include "partials/leadership.html" %}
-{% include "partials/journey.html" %}
 {% include "partials/about.html" %}
 {% include "partials/contact.html" %}
 {% endblock %}

@@ -42,6 +42,7 @@ ui:
   theme_toggle: "Light theme"
   last_updated: "Last updated"
   education: "Education"
+  leadership: "Leadership"
   download_pdf: "Download PDF"
   show_details: "Show full details"
   hide_details: "Hide details"
@@ -57,6 +58,7 @@ ui:
   read_review: "See the review"
   home_research: "Back to research"
 
+  show_courses: "Show courses"
   demo_data: "Screens show made-up demo data."
 
 # Header section links. A link appears only once its section exists on the page.
@@ -67,12 +69,6 @@ nav:
     label: "Projects"
   - id: "skills"
     label: "Skills"
-  - id: "education"
-    label: "Education"
-  - id: "leadership"
-    label: "Leadership"
-  - id: "journey"
-    label: "Journey"
   - id: "about"
     label: "About"
   - id: "contact"
@@ -83,8 +79,8 @@ headings:
   research: "Do mixed teams of AI models make better decisions?"
   projects: "Things I've built"
   skills: "What I can do, and where I've done it"
-  education: "What I'm studying"
-  leadership: "I started a language club"
+  education: "Education"
+  leadership: "VERITAS Language Club"
   journey: "How I got here"
   about: "Hi, I'm Aarif"
 
@@ -93,7 +89,7 @@ hero:
   positioning: "I study how language models work in teams, and I build tested web apps in Python."
   availability: "Looking for AI/ML and software engineering internships."
   strip_note: "Each triangle is one of the 56 AI teams in my research."
-  strip_link: "See how it works"
+  strip_link: "See all 56 teams"
 
 links:
   resume: "/resume.html"
@@ -112,24 +108,24 @@ link_labels:
 # About: a short intro, a facts list and two blocks. *text* is shown in italics.
 about:
   intro:
-    - "I'm a B.Tech student from Kashmir, working towards becoming an AI engineer with strong computer science fundamentals."
+    - "I'm a B.Tech student from Kashmir, and I want to become an AI engineer."
     - "Most of my time goes into one research question about teams of language models, and into web apps that solve problems I see on campus."
   facts:
     - label: "Degree"
       value: "B.Tech in Artificial Intelligence & Data Science"
     - label: "Batch"
       value: *years
+    - label: "SGPA"
+      value: "8.65/10 (Semester 1)"
     - label: "Based in"
       value: *location
   blocks:
     - heading: "How I work"
       items:
-        - "Once I pick a target, I give it everything: research started on 10 October, experiments finished by December."
-        - "I learn fast and settle into new teams quickly."
-        - "I test my work and keep a log of it."
+        - "A result only counts if someone else can check it. That is why I fixed my analysis plan before the main runs, kept logs, and wrote tests."
+        - "I started my research on 10 October and finished the experiments in December."
     - heading: "Outside code"
       items:
-        - "I like to lead. We founded VERITAS on 1 September and held our first debate ten days later."
         - "I wrote a novella, *From Innocence to Ashes*."
 
 # Contact: the links reuse link_labels, links.* and person.email.

@@ -1,0 +1,26 @@
+{# All 56 teams with filter buttons (js/teams.js). Used on the study page.
+   Needs `teams` and the `team` macro. The buttons stay hidden without JavaScript. #}
+<div class="teams" id="teams" data-count="{{ teams.count }}">
+  <div class="teams-text">
+    <h3>{{ teams.title }}</h3>
+    <p>{{ teams.intro }}</p>
+    <div class="teams-controls" hidden>
+      <div role="group" aria-label="{{ teams.model_label }}" class="chips">
+        {% for model in teams.models %}
+        <button type="button" class="chip" data-model="{{ loop.index0 }}" aria-pressed="false"><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="m{{ loop.index0 }}" cx="5" cy="5" r="5"/></svg>{{ model }}</button>
+        {% endfor %}
+      </div>
+      <div role="group" aria-label="{{ teams.kind_label }}" class="chips">
+        {% for key, label in teams.kinds.items() %}
+        <button type="button" class="chip" data-kind="{{ key }}" aria-pressed="{{ 'true' if key == 'all' else 'false' }}">{{ label }}</button>
+        {% endfor %}
+      </div>
+      <p class="teams-count" aria-live="polite">{{ teams.count | replace("{n}", teams.expected) }}</p>
+    </div>
+  </div>
+  <svg class="teams-grid" viewBox="0 0 304 238" role="img" aria-label="{{ teams.alt }}">
+    {% for item in teams["items"] %}
+    {{ team(item, 7 + (loop.index0 % 8) * 38, 6 + (loop.index0 // 8) * 34) }}
+    {% endfor %}
+  </svg>
+</div>

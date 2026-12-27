@@ -17,7 +17,7 @@ proficient:
     - skills: ["Object-Oriented Programming"]
       used: "OOP using Python course, Semester 3"
     - skills: ["Git", "GitHub"]
-      used: "Every project on this page"
+      used: "Research, CampusHub, Hostel Management System, this website"
 familiar:
   label: "Familiar"
   definition: "I've used it, and I still look things up."

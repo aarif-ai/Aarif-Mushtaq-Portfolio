@@ -1,19 +1,21 @@
 {#
-  Projects from content/projects.yaml: CampusHub large with its tour,
-  the Hostel system beside its screenshot, then the smaller ones.
+  Projects from content/projects.yaml: the section heading, CampusHub large
+  with its tour (one window), the Hostel system beside its screenshot, then
+  small rows.
 #}
 {% from "partials/macros.html" import section_title, tags, window with context %}
 {% set project = projects["items"][0] %}
 {% set hostel = projects["items"][1] %}
 
 <section id="projects" class="section section-raised" aria-labelledby="projects-title">
+  <div class="container">{{ section_title("projects") }}</div>
   <div class="container screen">
     <article class="feature" aria-labelledby="project-{{ project.slug }}">
       <div class="feature-head">
         <div>
-          {{ section_title("projects") }}
           <h3 id="project-{{ project.slug }}" class="project-name" data-vt="{{ project.slug }}"><a href="{{ project.page }}">{{ project.title }}</a></h3>
           <p class="status">{{ project.status }}</p>
+          {{ tags(project.stack) }}
         </div>
         <div>
           <p class="lead">{{ project.card }}</p>
@@ -28,11 +30,10 @@
 
       <h4 class="visually-hidden">{{ project.tour_title }}</h4>
       {% include "partials/tour.html" %}
-      <p class="small-note">{{ site.ui.demo_data }}</p>
     </article>
   </div>
 
-  <div class="container screen">
+  <div class="container">
     <article class="second" aria-labelledby="project-{{ hostel.slug }}">
       <a class="second-shot" href="{{ hostel.page }}" tabindex="-1" aria-hidden="true">{{ window(hostel.cover) }}</a>
       <div>
@@ -42,7 +43,7 @@
         <p>{{ hostel.role }}</p>
         {{ tags(hostel.stack) }}
         <ul class="card-links">
-          <li><a class="button button-primary" href="{{ hostel.page }}">{{ site.ui.read_case }}</a></li>
+          <li><a class="button" href="{{ hostel.page }}">{{ site.ui.read_case }}</a></li>
           {% for link in hostel.links if link.href %}
           <li><a href="{{ link.href }}">{{ link.label }}</a></li>
           {% endfor %}
@@ -53,10 +54,14 @@
     <div class="more-projects">
       {% for item in projects.more %}
       <article>
-        <h3>{{ item.title }}</h3>
-        <p class="status">{{ item.status }}</p>
-        <p>{{ item.text }}</p>
-        <p class="muted">{{ item.stack_label }} {{ item.stack | join(", ") }}.</p>
+        <div>
+          <h3>{{ item.title }}</h3>
+          <p class="status">{{ item.status }}</p>
+        </div>
+        <div>
+          <p>{{ item.text }}</p>
+          {% if item.stack %}<p class="muted">{{ item.stack_label }} {{ item.stack | join(", ") }}.</p>{% endif %}
+        </div>
         {% set links = item.links %}
         {% include "partials/links.html" %}
       </article>

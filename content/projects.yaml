@@ -29,7 +29,7 @@ items:
     stack: ["Python", "Flask", "SQLAlchemy", "PostgreSQL", "pytest", "GitHub Actions"]
     description: "A Flask web app that runs campus events from proposal to certificate: QR attendance, student complaints, live event tracking and 350+ tests. By Aarif Mushtaq."
     card: "A Flask web app that runs a campus event from proposal to certificate for 4 roles. It has QR attendance, a complaint desk for students, live event tracking for the department, and 350+ tests."
-    problem: "Running a campus event involves several people. An organiser proposes it, the department approves it, logistics prepares it, and students attend and need certificates. CampusHub puts the whole lifecycle (Draft → Submitted → Approved or Rejected → Published → Completed; a rejected event goes back to Draft) in one web app, with a separate role for each person. When something goes wrong, students can complain in the same place and the department can see it."
+    problem: "Running a campus event involves several people. An organiser proposes it, the department approves it, logistics prepares it, and students attend and need certificates. CampusHub puts all of these steps in one web app, with a separate role for each person. When something goes wrong, students can complain in the same place and the department can see it."
     role: "Solo project. I designed and built it with AI assistance (Claude), and I can walk through and explain every module."
     architecture:
       text: "Browser → Flask routes (kept thin) → 25 service modules → SQLAlchemy models → SQLite (development) / PostgreSQL. Alongside: Alembic migrations, ReportLab (PDF certificates), Resend (email), GitHub Actions CI."
@@ -304,14 +304,14 @@ items:
 # Smaller entries without a case-study page.
 more:
   - title: "RollSnap"
-    status: "Planning"
-    text: "An Android app that replaces the roll call with photos of the class. The teacher confirms the result. I'm building it with my classmate Suhaib Nazir."
-    stack_label: "Planned with"
-    stack: ["Flutter", "FastAPI", "PostgreSQL"]
+    status: "In planning"
+    text: "Taking attendance by roll call uses up class time. Suhaib Nazir and I are planning RollSnap to fix this."
+    stack_label: ""
+    stack: []
     links: []
   - title: "This website"
     status: "Live"
-    text: "A Python script builds these pages from plain text files. It refuses to publish if a link is broken, an image is missing or my phone number slips in."
+    text: "A Python script builds these pages from plain text files. It refuses to publish if a link is broken or an image is missing."
     stack_label: "Made with"
     stack: ["Python", "Jinja2", "JavaScript"]
     links:

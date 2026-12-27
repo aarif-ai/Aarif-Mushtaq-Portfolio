@@ -28,7 +28,7 @@
 {% macro pipeline(steps) -%}
 <ol class="pipeline">
   {% for step in steps %}
-  <li><h4>{{ step.stage }}</h4><ul>{% for line in step.problems %}<li>{{ line }}</li>{% endfor %}</ul></li>
+  <li><h3>{{ step.stage }}</h3><ul>{% for line in step.problems %}<li>{{ line }}</li>{% endfor %}</ul></li>
   {% endfor %}
 </ol>
 {%- endmacro %}

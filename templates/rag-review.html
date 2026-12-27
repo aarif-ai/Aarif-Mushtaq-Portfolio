@@ -54,9 +54,9 @@
 
   <section class="section section-raised">
     <div class="container">
-      <h2>{{ page.cover_title }}</h2>
+      <h2 id="cover-title">{{ page.cover_title }}</h2>
       <p>{{ page.cover_text }}</p>
-      <div class="table-wrap"><table class="grid-table">
+      <div class="table-wrap" role="region" aria-labelledby="cover-title" tabindex="0"><table class="grid-table">
         <thead><tr><td></td>{% for c in page.cover_columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
         <tbody>{% for row in page.cover %}<tr><th scope="row">{{ row[0] }}</th>{% for v in row[1:] %}<td><span class="cover-{{ v }}">{{ page.cover_words[v] }}</span></td>{% endfor %}</tr>{% endfor %}</tbody>
       </table></div>

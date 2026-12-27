@@ -89,8 +89,8 @@
   {% if project.roles is defined %}
   <section id="roles" class="section">
     <div class="container">
-      <h2>{{ labels.roles }}</h2>
-      <div class="table-wrap"><table class="grid-table">
+      <h2 id="roles-title">{{ labels.roles }}</h2>
+      <div class="table-wrap" role="region" aria-labelledby="roles-title" tabindex="0"><table class="grid-table">
         <thead><tr><td></td>{% for name in project.roles.columns %}<th scope="col">{{ name }}</th>{% endfor %}</tr></thead>
         <tbody>
           {% for row in project.roles.rows %}

@@ -16,6 +16,7 @@
 
 {% block scripts %}
   <script src="/js/vote.js" defer></script>
+  <script src="/js/teams.js" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -65,6 +66,8 @@
       <ul class="legend">
         {% for model in teams.models %}<li><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="m{{ loop.index0 }}" cx="5" cy="5" r="5"/></svg>{{ model }}</li>{% endfor %}
       </ul>
+
+      {% include "partials/teams.html" %}
     </div>
   </section>
 
@@ -83,8 +86,8 @@
 
   <section class="section section-raised">
     <div class="container">
-      <h2>{{ page.bench_title }}</h2>
-      <div class="table-wrap"><table class="grid-table text-table">
+      <h2 id="bench-title">{{ page.bench_title }}</h2>
+      <div class="table-wrap" role="region" aria-labelledby="bench-title" tabindex="0"><table class="grid-table text-table">
         <thead><tr>{% for c in page.bench_columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
         <tbody>{% for row in page.benchmarks %}<tr><th scope="row">{{ row[0] }}</th>{% for cell in row[1:] %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
       </table></div>
@@ -105,8 +108,8 @@
   <section class="section section-raised">
     <div class="container two-up">
       <div>
-        <h2>{{ page.variety_title }}</h2>
-        <div class="table-wrap"><table class="grid-table text-table">
+        <h2 id="variety-title">{{ page.variety_title }}</h2>
+        <div class="table-wrap" role="region" aria-labelledby="variety-title" tabindex="0"><table class="grid-table text-table">
           <thead><tr>{% for c in page.variety_columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
           <tbody>{% for row in page.variety %}<tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td></tr>{% endfor %}</tbody>
         </table></div>

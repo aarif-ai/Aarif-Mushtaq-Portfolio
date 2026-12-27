@@ -162,6 +162,25 @@ def load_svg(path: Path, alt: str) -> Markup:
     return Markup(text)
 
 
+def curl_quotes(data: Any) -> Any:
+    """Return `data` with straight quotes in every text turned into curly ones.
+
+    The YAML can be typed with plain ' and "; pages show ’ and “ ”.
+    A double quote opens a quotation at the start of the text or after a
+    space, bracket or dash, and closes one anywhere else. A single quote is
+    always an apostrophe (don't, student's), the only use the content has.
+    Dictionary keys are left alone, because templates look values up by key.
+    """
+    if isinstance(data, dict):
+        return {key: curl_quotes(value) for key, value in data.items()}
+    if isinstance(data, list):
+        return [curl_quotes(value) for value in data]
+    if isinstance(data, str):
+        text = re.sub(r'(^|[\s(\[—–-])"', r"\1“", data)
+        return text.replace('"', "”").replace("'", "’")
+    return data
+
+
 def add_file_flags(data: Any) -> None:
     """Mark every YAML entry that points at a file with whether it exists.
 
@@ -527,7 +546,7 @@ def check_diagram_labels(content: dict[str, Any]) -> list[str]:
     """Every diagram label must appear, word for word, in its item's YAML.
 
     Sources: a research diagram's `boxes`; a project diagram's
-    `architecture.text` and `problem` (the problem holds the event lifecycle).
+    `architecture.text` and the diagram's own `alt` description.
     This keeps hand-drawn SVGs from saying anything the YAML doesn't.
     """
     checks = []  # (diagram, the YAML text its labels must come from, where)
@@ -536,10 +555,10 @@ def check_diagram_labels(content: dict[str, Any]) -> list[str]:
             checks.append((item["diagram"], " ".join(item["diagram"].get("boxes", [])),
                            f"research '{item['slug']}' diagram.boxes"))
     for project in content["projects"]["items"]:
-        source = project["architecture"]["text"] + " " + project["problem"]
         for diagram in project["architecture"]["diagrams"]:
+            source = project["architecture"]["text"] + " " + diagram["alt"]
             checks.append((diagram, source,
-                           f"project '{project['slug']}' architecture.text / problem"))
+                           f"project '{project['slug']}' architecture.text / diagram alt"))
 
     problems: list[str] = []
     for diagram, source, where in checks:
@@ -601,7 +620,7 @@ def main() -> int:
     """Run the whole build. Returns 0 on success, 1 on any failure."""
     print("Building portfolio...")
     try:
-        content = load_content()
+        content = curl_quotes(load_content())
         site_url = check_site_url(content)
         add_file_flags(content)
         add_page_flags(content)

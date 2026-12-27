@@ -1,26 +1,26 @@
-{# VERITAS from content/leadership.yaml. The two events are set like posters. #}
-{% from "partials/macros.html" import section_title with context %}
-
-<section id="leadership" class="section" aria-labelledby="leadership-title">
-  <div class="container screen">
-    {{ section_title("leadership") }}
-    <div class="club">
-      <div>
-        <p class="lead">{{ leadership.intro }}</p>
-        <p><strong>{{ leadership.role }}</strong><br><span class="muted">{{ leadership.meta }}</span></p>
-        <h3>{{ leadership.work_label }}</h3>
-        <p>{{ leadership.work }}</p>
-        <p class="status">{{ leadership.status }}</p>
-      </div>
-      <div class="posters">
-        {% for event in leadership.events %}
-        <article class="poster poster-{{ loop.index }}">
-          <h3>{{ event.name }}</h3>
-          <p class="poster-kind">{{ event.kind }}{% if event.when %}<br>{{ event.when }}{% endif %}</p>
-          <p>{{ event.text }}</p>
-        </article>
-        {% endfor %}
-      </div>
+{# VERITAS, a part of About, from content/leadership.yaml.
+   The two events are set like posters. #}
+<section id="leadership" class="about-part" aria-labelledby="leadership-title">
+  <div>
+    <h3 id="leadership-title" class="part-title">{{ site.headings.leadership }}</h3>
+    <p>{{ leadership.role }}</p>
+    <p class="muted">{{ leadership.meta }}</p>
+  </div>
+  <div class="club">
+    <div>
+      <p>{{ leadership.intro }}</p>
+      <h4>{{ leadership.work_label }}</h4>
+      <p>{{ leadership.work }}</p>
+      <p class="muted">{{ leadership.status }}</p>
+    </div>
+    <div class="posters">
+      {% for event in leadership.events %}
+      <article class="poster poster-{{ loop.index }}">
+        <h4>{{ event.name }}</h4>
+        <p class="poster-kind">{{ event.kind }}{% if event.when %}<br>{{ event.when }}{% endif %}</p>
+        <p>{{ event.text }}</p>
+      </article>
+      {% endfor %}
     </div>
   </div>
 </section>

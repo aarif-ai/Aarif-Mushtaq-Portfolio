@@ -1,11 +1,11 @@
 # VERITAS. List only events that took place. Credit Suhaib and Sadees.
-role: "Founder & Student Coordinator, VERITAS Language Club"
+role: "Founder & Student Coordinator"   # home page only; the resume has its own line
 meta: "University of Kashmir, North Campus. Founded September 2026."
-intro: "VERITAS is a campus language club. I started it with Suhaib Nazir and Sadees Ishtiyaq Qadri, with support from the Campus Director and a faculty advisor."
+intro: "VERITAS is a campus language club. I started it with Suhaib Nazir and Sadees Ishtiyaq Qadri, with support from the Campus Director and a faculty advisor. We held our first debate ten days after starting, on 11 September."
 events:
   - name: "The First Voice"
     kind: "Debate competition"
-    when: "11 September 2026"
+    when: ""   # the date is in `intro`; not repeated here
     text: "Our first event, judged by department coordinators, with awards for Winning Team, Best Speaker and Best Rebuttal."
   - name: "Beyond the Screen"
     kind: "Film and discussion"

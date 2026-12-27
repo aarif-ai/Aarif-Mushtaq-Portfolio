@@ -20,5 +20,6 @@
     {% for step in project.tour %}
     <div class="tour-panel" id="tour-{{ loop.index }}">{{ window(step) }}</div>
     {% endfor %}
+    <p class="small-note">{{ site.ui.demo_data }}</p>
   </div>
 </div>

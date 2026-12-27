@@ -7,3 +7,4 @@ static/docs/originals/
 .DS_Store
 Thumbs.db
 .netlify/
+audit/
